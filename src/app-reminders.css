@@ -196,7 +196,7 @@
 
 /* Le texte dore qui respire. */
 .rwa-gold {
-  background: linear-gradient(90deg, #a9802f, #d4ae62 35%, #f6e3b0 50%, #d4ae62 65%, #a9802f);
+  background: linear-gradient(90deg, #7a5a10, #C8992A 30%, #E8C566 50%, #C8992A 70%, #7a5a10);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -343,140 +343,237 @@
   to { top: 90%; }
 }
 
-/* --- La barre dans la page. ------------------------------------------------ */
+/* --- La barre premium (capsule émeraude). ---------------------------------- */
 
 .rwa-bar {
-  width: min(1540px, calc(100% - 80px));
-  margin: 0 auto 28px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 0;
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  background: transparent;
+  padding: 0 80px 40px;
+  box-sizing: border-box;
 }
 
-.rwa-bar__card {
+/* Capsule principale — thème clair beige/or */
+.rwa-bar__capsule {
   position: relative;
-  /* Une hauteur FIXE coupait les boutons des magasins des que le titre passait sur deux lignes.
-     La bande s'etire maintenant avec son contenu, et garde 220 px au minimum. */
   min-height: 160px;
-  border-radius: 30px;
-  overflow: hidden;
-  background: radial-gradient(120% 90% at 80% 0%, #3a2f1e 0%, #1b1813 50%, #100f0c 100%);
-  box-shadow: 0 30px 60px rgba(27, 26, 23, 0.25), 0 0 0 1px rgba(233, 207, 142, 0.35);
+  border-radius: 60px;
+  overflow: visible;
+  background: rgba(255, 248, 230, 0.35);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(217, 183, 102, 0.6);
+  box-shadow:
+    0 8px 32px rgba(100, 70, 20, 0.1),
+    inset 0 1px 0 rgba(255, 240, 180, 0.3);
   display: grid;
-  /* Le texte — QR compris — puis le paquet de telephones. */
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: 38% 1fr 20%;
   align-items: center;
-  gap: 18px;
-  padding: 12px 40px;
+  padding: 10px 0;
   font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  direction: rtl;
 }
 
-.rwa-bar__card .rwa-decor__star {
-  top: -150px;
-  left: 330px;
-  opacity: 0.14;
-}
-
-.rwa-bar__card .rwa-decor__halo {
-  top: -60px;
-  left: 380px;
-  width: 420px;
-  height: 340px;
-}
-
-.rwa-bar__copy {
+/* Zone 1 — Téléphones (droite en RTL) */
+.rwa-bar__phones {
   position: relative;
-  z-index: 4;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-}
-
-.rwa-bar__badge {
-  align-self: flex-start;
-  height: 22px;
-  padding: 0 10px;
-  border-radius: 13px;
-  background: rgba(255, 250, 238, 0.1);
-  border: 1px solid rgba(233, 207, 142, 0.35);
-  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #e9cf8e;
+  padding-top: 10px;
+  padding-right: 16px;
 }
 
-.rwa-bar__badge svg {
-  width: 14px;
-  height: 14px;
-  color: #d4ae62;
-}
-
-.rwa-bar__title {
-  margin: 0;
-  font-family: "Noto Kufi Arabic", "Cairo", sans-serif;
-  font-weight: 800;
-  font-size: 24px;
-  line-height: 1.3;
-  color: #fbf4e4;
-}
-
-/* Le QR, le texte « امسح بكاميرا جوالك » et les boutons : tous sur la meme ligne. */
-.rwa-bar__actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.rwa-bar__actions .rwa-store {
-  height: 42px;
-  padding: 0 14px;
-}
-
-/* Le paquet deborde en bas de la barre : l'effet « qui sort du cadre ». */
 .rwa-bar__deck {
   position: relative;
   z-index: 3;
-  align-self: start;
-  margin-top: 0;
-  height: 150px;
+  margin-bottom: -16px;
 }
 
 .rwa-bar__deck .rwd__dots {
   display: none;
 }
 
-/* Le bouton QR : le texte « امسح بكاميرا جوالك » puis le code. Un clic ouvre le QR en grand. */
-.rwa-bar__qrBtn {
+/* Podium doré circulaire */
+.rwa-bar__podium {
+  width: 200px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #E8C566 0%, #C8992A 50%, #8d6520 100%);
+  box-shadow:
+    0 8px 24px rgba(100, 70, 10, 0.4),
+    0 2px 0 rgba(255, 230, 140, 0.5) inset;
   position: relative;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  z-index: 2;
   flex-shrink: 0;
-  background: none;
-  border: none;
-  padding: 0;
+  margin-top: 4px;
+}
+
+/* Zone 2 — Contenu central */
+.rwa-bar__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 24px;
+}
+
+.rwa-bar__kaaba-icon {
+  width: 36px;
+  height: 42px;
+  margin-bottom: 2px;
+}
+
+.rwa-bar__title {
+  margin: 0;
+  font-family: "Noto Kufi Arabic", "Cairo", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.3;
+  color: #1C0F05;
+}
+
+.rwa-bar__desc {
+  margin: 0;
+  font-size: 13px;
+  color: #5a3e1e;
+  line-height: 1.6;
+}
+
+.rwa-bar__stores {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.rwa-bar__stores .rwa-store {
+  height: 50px;
+  padding: 0 14px;
+  flex: 1;
+  min-width: 130px;
+  background: #1C0F05;
+  border: 1px solid #C8992A;
+  color: #F5E6C0;
+}
+
+.rwa-bar__stores .rwa-store__text span { color: #E8C566; }
+.rwa-bar__stores .rwa-store__mark {
+  background: rgba(200, 153, 42, 0.15);
+  color: #E8C566;
+}
+
+/* Features en ligne horizontale */
+.rwa-bar__features {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.rwa-bar__feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 70px;
+}
+
+.rwa-bar__feature-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #C8992A;
+  background: rgba(200, 153, 42, 0.1);
+  border: 1px solid rgba(200, 153, 42, 0.3);
+  flex-shrink: 0;
+}
+
+.rwa-bar__feature-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rwa-bar__feature-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #3a2510;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Zone 3 — QR (gauche en RTL) */
+.rwa-bar__qr-zone {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 20px;
+  border-right: 1px solid rgba(200, 153, 42, 0.3);
+}
+
+.rwa-bar__qrBtn {
+  background: #fff;
+  border: 2px solid rgba(200, 153, 42, 0.5);
+  border-radius: 12px;
+  padding: 8px;
   cursor: pointer;
+  display: block;
+  box-shadow: 0 4px 16px rgba(100, 70, 10, 0.15);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.rwa-bar__qrBtn:hover .rwa-bar__qrLabel {
-  color: #e9cf8e;
+.rwa-bar__qrBtn:hover {
+  border-color: #C8992A;
+  box-shadow: 0 6px 24px rgba(100, 70, 10, 0.25);
 }
 
-.rwa-bar__qrLabel {
+.rwa-bar__qr-placeholder {
+  width: 110px;
+  height: 110px;
+  background: rgba(255,255,255,0.7);
+  border: 2px dashed rgba(200, 153, 42, 0.4);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.rwa-bar__qr-placeholder svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rwa-bar__qr-hint {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  font-family: inherit;
   font-size: 11px;
   font-weight: 700;
-  color: #d8cdb6;
-  white-space: nowrap;
+  color: #5a3e1e;
+  text-align: center;
 }
 
-.rwa-bar__qrLabel svg {
+.rwa-bar__qr-hint svg {
   width: 16px;
   height: 16px;
+  color: #C8992A;
   margin-bottom: 2px;
 }
 
@@ -793,68 +890,41 @@
   height: 15px;
 }
 
-/* --- Ecrans etroits. -------------------------------------------------------- */
+/* --- Ecrans etroits (capsule premium). ------------------------------------- */
 
-@media (max-width: 1100px) {
-  .rwa-bar {
-    width: min(100% - 40px, 760px);
+@media (max-width: 1200px) {
+  .rwa-bar__capsule {
+    grid-template-columns: 36% 1fr;
+    border-radius: 28px;
   }
-
-  .rwa-bar__card {
-    grid-template-columns: minmax(0, 1fr) 240px;
-    /* La marge verticale reste : sans elle, les boutons des magasins se font rogner par le
-       bord de la bande, exactement comme avant la correction. */
-    padding: 22px 28px;
-  }
-
-  /* Le QR disparait : on ne scanne pas l'ecran sur lequel on est deja. */
-  .rwa-bar__qrBtn {
-    display: none;
-  }
-
-  .rwa-bar__title {
-    font-size: 24px;
-  }
+  .rwa-bar__qr-zone { display: none; }
+  .rwa-bar { width: calc(100% - 48px); }
 }
 
-@media (max-width: 640px) {
-  .rwa-bar {
-    width: calc(100% - 32px);
+@media (max-width: 860px) {
+  .rwa-bar__capsule {
+    grid-template-columns: 1fr 1fr;
+    border-radius: 36px;
+    padding: 20px;
   }
+  .rwa-bar__phones { grid-column: 1 / -1; padding: 0; }
+  .rwa-bar__podium { width: 160px; }
+  .rwa-bar__sep { display: none; }
+  .rwa-bar { margin-top: -20px; width: calc(100% - 32px); }
+}
 
-  .rwa-bar__card {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 18px 20px;
-    gap: 16px;
+@media (max-width: 600px) {
+  .rwa-bar__capsule {
+    grid-template-columns: 1fr;
+    border-radius: 28px;
+    padding: 20px;
     text-align: center;
   }
-
-  .rwa-bar__copy {
-    align-items: center;
-  }
-
-  .rwa-bar__badge {
-    align-self: center;
-  }
-
-  .rwa-bar__title {
-    font-size: 21px;
-  }
-
-  .rwa-bar__actions {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .rwa-bar__actions .rwa-store {
-    width: 100%;
-  }
-
-  /* Le paquet tiendrait mal dans cette largeur : on garde la carte du centre seule. */
-  .rwa-bar__deck {
-    margin-top: 0;
-    justify-self: center;
-  }
+  .rwa-bar__features { flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 12px 0; }
+  .rwa-bar__feature { flex-direction: column; align-items: center; width: calc(50% - 8px); gap: 6px; }
+  .rwa-bar__copy { align-items: center; }
+  .rwa-bar__stores { justify-content: center; }
+  .rwa-bar { margin-top: -16px; }
 }
 
 /* --- Moins d'animations : tout s'arrete, rien ne disparait. ----------------- */

@@ -6,6 +6,7 @@ import "./rowad-theme.css";
 import "./hero.css";
 import "./footer.css";
 import "./app-reminders.css";
+import "./testimonials.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

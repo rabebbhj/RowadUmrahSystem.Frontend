@@ -132,48 +132,135 @@ function Decor() {
   );
 }
 
-// --- La barre dans la page --------------------------------------------------
+// --- Icônes SVG pour les fonctionnalités ------------------------------------
+
+function IconLayers() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+      <polyline points="2 17 12 22 22 17" />
+      <polyline points="2 12 12 17 22 12" />
+    </svg>
+  );
+}
+
+function IconCalendar() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+      <line x1="8" y1="14" x2="8" y2="14" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="12" y1="14" x2="12" y2="14" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="16" y1="14" x2="16" y2="14" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconMapPin() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+function IconHeadphones() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+    </svg>
+  );
+}
+
+const appFeatures = [
+  { icon: <IconLayers />, label: "برامج متنوعة ومرنة" },
+  { icon: <IconCalendar />, label: "حجز سهل وآمن" },
+  { icon: <IconMapPin />, label: "متابعة الرحلة لحظة بلحظة" },
+  { icon: <IconHeadphones />, label: "دعم متواصل 24/7" }
+];
+
+// --- La barre dans la page (Premium Capsule) --------------------------------
 
 export function AppPromoBar() {
   const stores = storeLinks("app_bar").map((store) => ({ ...store, source: "bar" }));
   const [qrOpen, setQrOpen] = useState(false);
 
   return (
-    // Le lien « خدماتنا » de la barre de navigation vise cet identifiant. Il vivait sur
-    // l'ancienne grande section ; il vit ici maintenant, sinon le lien ne menerait nulle part.
     <section className="rwa-bar" id="gv-our-services" aria-label="تطبيق روّاد للجوال">
-      <div className="rwa-bar__card">
-        <Decor />
+      <div className="rwa-bar__capsule">
 
-        <div className="rwa-bar__copy">
+        {/* Zone 1 — Phone mockups (right in RTL) */}
+        <div className="rwa-bar__phones">
+          <div className="rwa-bar__deck">
+            <PhoneDeck phoneWidth={145} phoneHeight={300} spread={110} />
+          </div>
+          <div className="rwa-bar__podium" aria-hidden="true" />
+        </div>
+
+        {/* Zone 2 — Title + buttons + features (center) */}
+        <div className="rwa-bar__copy" dir="rtl">
+          {/* Kaaba icon */}
+          <svg className="rwa-bar__kaaba-icon" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+            <rect x="4" y="18" width="40" height="34" rx="3" fill="#C8992A" opacity=".2" stroke="#C8992A" strokeWidth="1.5"/>
+            <rect x="10" y="24" width="28" height="20" rx="2" fill="#C8992A" opacity=".3" stroke="#C8992A" strokeWidth="1.2"/>
+            <path d="M24 2 L38 14 H10 Z" fill="#C8992A" opacity=".7"/>
+            <path d="M14 44 h20" stroke="#C8992A" strokeWidth="1.5" strokeLinecap="round"/>
+            <path d="M14 38 h20" stroke="#C8992A" strokeWidth="1" strokeLinecap="round" opacity=".5"/>
+          </svg>
           <h3 className="rwa-bar__title">
-            تطبيق <span className="rwa-gold">روّاد</span> {published ? "الآن على المتاجر" : "قريباً على جوالك"}
+            تطبيق <span className="rwa-gold">روّاد</span>{" "}
+            {published ? "الآن على المتاجر" : "قريباً على جوالك"}
           </h3>
-
-          {/* Le QR, son libelle, et les deux boutons : tous sur la meme ligne. */}
-          <span className="rwa-bar__actions">
-            {appDownloadUrl ? (
-              <button
-                type="button"
-                className="rwa-bar__qrBtn"
-                onClick={() => setQrOpen(true)}
-              >
-                <span className="rwa-bar__qrLabel">
-                  <ScanIcon />
-                  <span>امسح</span>
-                  <span>بكاميرا جوالك</span>
-                </span>
-                <AppQr size={72} source="app_bar" dark />
-              </button>
-            ) : null}
+          <p className="rwa-bar__desc">
+            احجز برامج العمرة، وتابع رحلتك بكل سهولة وأمان.
+          </p>
+          <div className="rwa-bar__stores">
             {stores.map((store) => (
               <StoreCard key={store.id} store={store} />
             ))}
-          </span>
+          </div>
+          {/* Features row */}
+          <div className="rwa-bar__features">
+            {appFeatures.map((f) => (
+              <div key={f.label} className="rwa-bar__feature">
+                <span className="rwa-bar__feature-icon">{f.icon}</span>
+                <span className="rwa-bar__feature-label">{f.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="rwa-bar__deck">
-          <PhoneDeck phoneWidth={140} phoneHeight={290} spread={104} />
+        {/* Zone 3 — QR code (left in RTL) */}
+        <div className="rwa-bar__qr-zone" dir="rtl">
+          {appDownloadUrl ? (
+            <button type="button" className="rwa-bar__qrBtn" onClick={() => setQrOpen(true)}>
+              <AppQr size={110} source="app_bar" />
+            </button>
+          ) : (
+            <div className="rwa-bar__qr-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none">
+                <rect x="2" y="2" width="34" height="34" rx="4" stroke="#C8992A" strokeWidth="2"/>
+                <rect x="10" y="10" width="18" height="18" rx="2" fill="#C8992A" opacity=".3"/>
+                <rect x="44" y="2" width="34" height="34" rx="4" stroke="#C8992A" strokeWidth="2"/>
+                <rect x="52" y="10" width="18" height="18" rx="2" fill="#C8992A" opacity=".3"/>
+                <rect x="2" y="44" width="34" height="34" rx="4" stroke="#C8992A" strokeWidth="2"/>
+                <rect x="10" y="52" width="18" height="18" rx="2" fill="#C8992A" opacity=".3"/>
+                <rect x="44" y="44" width="10" height="10" rx="2" fill="#C8992A" opacity=".5"/>
+                <rect x="58" y="44" width="10" height="10" rx="2" fill="#C8992A" opacity=".5"/>
+                <rect x="44" y="58" width="10" height="10" rx="2" fill="#C8992A" opacity=".5"/>
+                <rect x="58" y="58" width="10" height="10" rx="2" fill="#C8992A" opacity=".5"/>
+              </svg>
+            </div>
+          )}
+          <div className="rwa-bar__qr-hint">
+            <ScanIcon />
+            <span>امسح الكود</span>
+            <span>وحمّل تطبيق رواد</span>
+          </div>
         </div>
       </div>
 

@@ -15,6 +15,7 @@ import { LegalDialog } from "./LegalDialog";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHero } from "./SiteHero";
 import { AppPromoBar, AppPromoModal } from "./AppReminders";
+import { TestimonialsSection } from "./TestimonialsSection";
 import { acceptanceDeclaration, type LegalDocumentId } from "../../legal";
 import { findPackagePrice, getPackagePricing, type PackagePricing } from "../../api/packagePricing";
 import { createTraveler, readCivilIdOcr, readPassportOcr } from "../../api/travelers";
@@ -2825,7 +2826,10 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
           d'ou l'identifiant conserve. */}
       {/* Le rappel de l'application, a la place de l'ancienne section « خدماتنا المتميزة ».
           Il porte l'identifiant vise par le lien « خدماتنا » de la navigation. */}
-      <AppPromoBar />
+      <div className="lp-promo-zone">
+        <TestimonialsSection />
+        <AppPromoBar />
+      </div>
 
       {/* Article 9 : les documents juridiques restent accessibles depuis n'importe quelle page,
           pas seulement au moment du paiement. SiteFooter porte la colonne « روابط قانونية ». */}
