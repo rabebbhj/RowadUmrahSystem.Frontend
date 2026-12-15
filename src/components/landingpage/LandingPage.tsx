@@ -53,6 +53,8 @@ const landingAsset = (fileName: string) => `${import.meta.env.BASE_URL}landingpa
 const packages = [
   {
     badge: "الرحلات",
+    title: "الرحلات",
+    cta: "عرض التفاصيل",
     type: "travel",
     image: landingAsset("avion.webp"),
     price: "45",
@@ -64,6 +66,8 @@ const packages = [
   },
   {
     badge: "التأشيرات",
+    title: "التأشيرات",
+    cta: "عرض التفاصيل",
     type: "visa",
     image: landingAsset("mains.webp"),
     price: "55",
@@ -75,6 +79,8 @@ const packages = [
   },
   {
     badge: "برامج الشركات",
+    title: "برامج الشركات",
+    cta: "عرض التفاصيل",
     type: "corporate",
     image: landingAsset("reunion.webp"),
     price: "60",
@@ -85,6 +91,20 @@ const packages = [
     duration: "14"
   }
 ];
+
+const archFeatureIcons = [
+  <BedIcon className="icon" />,
+  <LocationIcon className="icon" />,
+  <DocumentIcon className="icon" />,
+  <BusIcon className="icon" />,
+  <HeadsetIcon className="icon" />,
+];
+
+const archCategoryIcons: Record<string, JSX.Element> = {
+  travel: <PlaneIcon className="icon" />,
+  visa: <GlobeIcon className="icon" />,
+  corporate: <UsersIcon className="icon" />,
+};
 
 const packageFeatureIcons = [
   <LocationIcon className="icon icon-sm" />,
@@ -1634,7 +1654,7 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
     ? activeDateRangeOptions.returnDate || getRowadReturnDate(activeDateRangePackage, activeDateRangeOptions.bookingDate)
     : activeDateRangeOptions?.returnDate ?? "";
 
-  const renderTravelPackageCard = (program: TravelPackage, variant: "rowad" | "regular" = "regular") => {
+  const renderTravelPackageCard = (program: TravelPackage, variant: "rowad" | "regular" = "regular", cardIndex: number = 0) => {
     const defaultNationality = availableNationalities[0] ?? nationalityOptions[0];
     const options = travelOptions[program.id] ?? {
       ...defaultTravelPackageOptions,
@@ -1677,8 +1697,15 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
     return (
       <article className={`gv-travel-card ${variant === "rowad" ? "gv-travel-card--rowad" : "gv-travel-card--standard"}`} key={program.id}>
         <div className="gv-travel-card__media" style={{ backgroundImage: `url(${resolvePackageImageUrl(program.imageUrl)})` }}>
-          {variant === "rowad" ? <span><CalendarIcon className="icon icon-sm" /> {program.durationLabel}</span> : null}
-          {/* {variant === "rowad" ? <em className="gv-travel-card__brand">رواد</em> : null} */}
+          {variant === "rowad" ? (
+            <>
+              <span className="gv-travel-card__rowad-label">الرحلة {String(cardIndex + 1).padStart(2, "0")}</span>
+              <span className="gv-travel-card__duration-badge">
+                <b>{program.durationLabel.split(" ")[0]}</b>
+                <small>{program.durationLabel.split(" ").slice(1).join(" ")}</small>
+              </span>
+            </>
+          ) : null}
         </div>
         <div className="gv-travel-card__body">
           <div className="gv-travel-card__features gv-travel-card__features--controls">
@@ -1788,9 +1815,12 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
           <div className="gv-travel-card__footer">
             {variant === "rowad" ? (
               <>
-                <p>الإجمالي <b>{displayPrice.toLocaleString("en-US")}</b> {program.currency}</p>
-                <button type="button" onClick={() => openBookingSection(program.durationLabel, program.id)}>
-                  حجز
+                <div className="gv-travel-card__price-info">
+                  <span>الإجمالي</span>
+                  <b>{displayPrice.toLocaleString("en-US")} <small>{program.currency}</small></b>
+                </div>
+                <button type="button" className="gv-travel-card__book-btn" onClick={() => openBookingSection(program.durationLabel, program.id)}>
+                  <ArrowRightIcon className="icon icon-sm" />حجز الآن
                 </button>
               </>
             ) : (
@@ -1991,66 +2021,66 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
       */}
 
       <section className="gv-packages" id="gv-packages">
-        <div className="gv-packages__header">
+
+<div className="gv-packages__header">
           <span className="gv-section-kicker"><MosqueIcon className="icon icon-sm" /></span>
           <h2>أفضل الباقات</h2>
-          <p>رحلات مصممة بعناية لرحلتك الإيمانية</p>
+          <p>باقات مُختارة بعناية لرحلتك الإيمانية</p>
           {hasActiveFilters && (
-            <button type="button" onClick={resetFilters}>
-              إلغاء الفلتر
-            </button>
+            <button type="button" onClick={resetFilters}>إلغاء الفلتر</button>
           )}
         </div>
+
         <div className="gv-package-grid">
           {filteredPackages.map((program) => (
-            <article
-              className={`gv-card ${program.type === "travel" ? "is-clickable" : ""}`}
+            <div
+              className="gv-arch-frame"
               key={program.badge}
               onClick={() => openPackageView(program.type)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && openPackageView(program.type)}
+              aria-label={program.title}
             >
-              <div className="gv-card__media" style={{ backgroundImage: `url(${program.image})` }}>
-                <span className="gv-card__badge">
-                  {program.type === "travel" ? <ArrowRightIcon className="icon icon-sm" /> : null}
-                  {program.type === "visa" ? <DocumentIcon className="icon icon-sm" /> : null}
-                  {program.type === "corporate" ? <UsersIcon className="icon icon-sm" /> : null}
-                  {program.badge}
-                </span>
-                <p className={`gv-card__image-text gv-card__image-text--${program.type}`}>
-                  {program.imageText.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </p>
-              </div>
-              <div className="gv-card__body">
-                <div className="gv-card__features">
-                  {program.features.map((feature, index) => (
-                    <span key={feature}>
-                      {index === 0 && program.type === "travel" ? <ArrowRightIcon className="icon icon-sm" /> : null}
-                      {index === 0 && program.type === "visa" ? <DocumentIcon className="icon icon-sm" /> : null}
-                      {index === 0 && program.type === "corporate" ? <CalendarIcon className="icon icon-sm" /> : null}
-                      {index > 0 ? packageFeatureIcons[index] : null}
-                      {feature}
-                    </span>
-                  ))}
+              <article className="gv-arch-card">
+                <div
+                  className="gv-arch-card__photo"
+                  style={{ backgroundImage: `url(${program.image})` }}
+                />
+                <div className="gv-arch-card__icon-ring" aria-hidden="true">
+                  <span>{archCategoryIcons[program.type] ?? <MosqueIcon className="icon" />}</span>
                 </div>
-                <div className="gv-card__divider" />
-                <div className="gv-card__footer">
-                  <p>تبدأ من <b>{program.price}</b> د.ك</p>
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      openPackageView(program.type);
-                    }}
-                  >
-                    <ArrowRightIcon className="icon icon-sm" />
-                    عرض التفاصيل
-                  </button>
+                <div className="gv-arch-card__body" dir="rtl">
+                  <h3 className="gv-arch-card__title">{program.title}</h3>
+                  <ul className="gv-arch-card__feats">
+                    {program.features.map((f, i) => (
+                      <li key={f}>
+                        <span className="gv-arch-card__feat-icon">{archFeatureIcons[i]}</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="gv-arch-card__footer">
+                    <div className="gv-arch-card__price">
+                      <span>تبدأ من</span>
+                      <b>{program.price}</b>
+                      <span>د.ك</span>
+                    </div>
+                    <button
+                      className="gv-arch-card__btn"
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); openPackageView(program.type); }}
+                    >
+                      <ArrowRightIcon className="icon icon-sm" />
+                      {program.cta}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           ))}
         </div>
+
         {filteredPackages.length === 0 && (
           <div className="gv-empty">لا توجد باقات مطابقة لهذا البحث. جرّب تعديل المدينة أو المدة.</div>
         )}
@@ -2060,14 +2090,20 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
         <section className="gv-travel-packages" id="gv-travel-packages">
           {rowadTravelPackages.length > 0 ? (
             <div className="gv-rowad-travel" style={rowadTravelStyle}>
-              <span className="gv-rowad-travel__origin-badge">باقات رواد الأصلية</span>
               <div className="gv-rowad-travel__content">
                 <header className="gv-rowad-travel__header">
-                  <h2>رحلاتنا</h2>
-                  <p>رحلات مختارة من دليل شركة رواد، بأسعار واضحة وقواعد حجز قابلة للإدارة.</p>
+                  <span className="gv-rowad-travel__cube-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+                      <rect x="8" y="14" width="24" height="18" rx="3" stroke="#C8973A" strokeWidth="1.5" fill="rgba(200,151,58,0.12)"/>
+                      <path d="M8 17 L20 11 L32 17" stroke="#C8973A" strokeWidth="1.5" strokeLinejoin="round" fill="rgba(200,151,58,0.18)"/>
+                      <line x1="20" y1="11" x2="20" y2="32" stroke="#C8973A" strokeWidth="1" strokeDasharray="2 2" opacity="0.5"/>
+                    </svg>
+                  </span>
+                  <h2>رحلاتنا المتاحة</h2>
+                  <p>اختر الرحلة التي تناسبك</p>
                 </header>
                 <div className="gv-travel-grid gv-travel-grid--rowad">
-                  {rowadTravelPackages.map((program) => renderTravelPackageCard(program, "rowad"))}
+                  {rowadTravelPackages.map((program, index) => renderTravelPackageCard(program, "rowad", index))}
                 </div>
               </div>
             </div>
