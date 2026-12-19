@@ -15,6 +15,7 @@ import { LegalDialog } from "./LegalDialog";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHero } from "./SiteHero";
 import { AppPromoBar, AppPromoModal } from "./AppReminders";
+import { TestimonialsSection } from "./TestimonialsSection";
 import { acceptanceDeclaration, type LegalDocumentId } from "../../legal";
 import { findPackagePrice, getPackagePricing, type PackagePricing } from "../../api/packagePricing";
 import { createTraveler, readCivilIdOcr, readPassportOcr } from "../../api/travelers";
@@ -52,6 +53,8 @@ const landingAsset = (fileName: string) => `${import.meta.env.BASE_URL}landingpa
 const packages = [
   {
     badge: "الرحلات",
+    title: "الرحلات",
+    cta: "عرض التفاصيل",
     type: "travel",
     image: landingAsset("avion.webp"),
     price: "45",
@@ -63,6 +66,8 @@ const packages = [
   },
   {
     badge: "التأشيرات",
+    title: "التأشيرات",
+    cta: "عرض التفاصيل",
     type: "visa",
     image: landingAsset("mains.webp"),
     price: "55",
@@ -74,6 +79,8 @@ const packages = [
   },
   {
     badge: "برامج الشركات",
+    title: "برامج الشركات",
+    cta: "عرض التفاصيل",
     type: "corporate",
     image: landingAsset("reunion.webp"),
     price: "60",
@@ -84,6 +91,20 @@ const packages = [
     duration: "14"
   }
 ];
+
+const archFeatureIcons = [
+  <BedIcon className="icon" />,
+  <LocationIcon className="icon" />,
+  <DocumentIcon className="icon" />,
+  <BusIcon className="icon" />,
+  <HeadsetIcon className="icon" />,
+];
+
+const archCategoryIcons: Record<string, JSX.Element> = {
+  travel: <PlaneIcon className="icon" />,
+  visa: <GlobeIcon className="icon" />,
+  corporate: <UsersIcon className="icon" />,
+};
 
 const packageFeatureIcons = [
   <LocationIcon className="icon icon-sm" />,
@@ -1633,7 +1654,7 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
     ? activeDateRangeOptions.returnDate || getRowadReturnDate(activeDateRangePackage, activeDateRangeOptions.bookingDate)
     : activeDateRangeOptions?.returnDate ?? "";
 
-  const renderTravelPackageCard = (program: TravelPackage, variant: "rowad" | "regular" = "regular") => {
+  const renderTravelPackageCard = (program: TravelPackage, variant: "rowad" | "regular" = "regular", cardIndex: number = 0) => {
     const defaultNationality = availableNationalities[0] ?? nationalityOptions[0];
     const options = travelOptions[program.id] ?? {
       ...defaultTravelPackageOptions,
@@ -1676,8 +1697,15 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
     return (
       <article className={`gv-travel-card ${variant === "rowad" ? "gv-travel-card--rowad" : "gv-travel-card--standard"}`} key={program.id}>
         <div className="gv-travel-card__media" style={{ backgroundImage: `url(${resolvePackageImageUrl(program.imageUrl)})` }}>
-          {variant === "rowad" ? <span><CalendarIcon className="icon icon-sm" /> {program.durationLabel}</span> : null}
-          {/* {variant === "rowad" ? <em className="gv-travel-card__brand">رواد</em> : null} */}
+          {variant === "rowad" ? (
+            <>
+              <span className="gv-travel-card__rowad-label">الرحلة {String(cardIndex + 1).padStart(2, "0")}</span>
+              <span className="gv-travel-card__duration-badge">
+                <b>{program.durationLabel.split(" ")[0]}</b>
+                <small>{program.durationLabel.split(" ").slice(1).join(" ")}</small>
+              </span>
+            </>
+          ) : null}
         </div>
         <div className="gv-travel-card__body">
           <div className="gv-travel-card__features gv-travel-card__features--controls">
@@ -1787,9 +1815,12 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
           <div className="gv-travel-card__footer">
             {variant === "rowad" ? (
               <>
-                <p>الإجمالي <b>{displayPrice.toLocaleString("en-US")}</b> {program.currency}</p>
-                <button type="button" onClick={() => openBookingSection(program.durationLabel, program.id)}>
-                  حجز
+                <div className="gv-travel-card__price-info">
+                  <span>الإجمالي</span>
+                  <b>{displayPrice.toLocaleString("en-US")} <small>{program.currency}</small></b>
+                </div>
+                <button type="button" className="gv-travel-card__book-btn" onClick={() => openBookingSection(program.durationLabel, program.id)}>
+                  <ArrowRightIcon className="icon icon-sm" />حجز الآن
                 </button>
               </>
             ) : (
@@ -2090,6 +2121,7 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
           ))}
         </div>
 
+
         {filteredPackages.length === 0 && (
           <div className="gv-empty">لا توجد باقات مطابقة لهذا البحث. جرّب تعديل المدينة أو المدة.</div>
         )}
@@ -2099,14 +2131,20 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
         <section className="gv-travel-packages" id="gv-travel-packages">
           {rowadTravelPackages.length > 0 ? (
             <div className="gv-rowad-travel" style={rowadTravelStyle}>
-              <span className="gv-rowad-travel__origin-badge">باقات رواد الأصلية</span>
               <div className="gv-rowad-travel__content">
                 <header className="gv-rowad-travel__header">
-                  <h2>رحلاتنا</h2>
-                  <p>رحلات مختارة من دليل شركة رواد، بأسعار واضحة وقواعد حجز قابلة للإدارة.</p>
+                  <span className="gv-rowad-travel__cube-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+                      <rect x="8" y="14" width="24" height="18" rx="3" stroke="#C8973A" strokeWidth="1.5" fill="rgba(200,151,58,0.12)"/>
+                      <path d="M8 17 L20 11 L32 17" stroke="#C8973A" strokeWidth="1.5" strokeLinejoin="round" fill="rgba(200,151,58,0.18)"/>
+                      <line x1="20" y1="11" x2="20" y2="32" stroke="#C8973A" strokeWidth="1" strokeDasharray="2 2" opacity="0.5"/>
+                    </svg>
+                  </span>
+                  <h2>رحلاتنا المتاحة</h2>
+                  <p>اختر الرحلة التي تناسبك</p>
                 </header>
                 <div className="gv-travel-grid gv-travel-grid--rowad">
-                  {rowadTravelPackages.map((program) => renderTravelPackageCard(program, "rowad"))}
+                  {rowadTravelPackages.map((program, index) => renderTravelPackageCard(program, "rowad", index))}
                 </div>
               </div>
             </div>
@@ -2865,7 +2903,10 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
           d'ou l'identifiant conserve. */}
       {/* Le rappel de l'application, a la place de l'ancienne section « خدماتنا المتميزة ».
           Il porte l'identifiant vise par le lien « خدماتنا » de la navigation. */}
-      <AppPromoBar />
+      <div className="lp-promo-zone">
+        <TestimonialsSection />
+        <AppPromoBar />
+      </div>
 
       {/* Article 9 : les documents juridiques restent accessibles depuis n'importe quelle page,
           pas seulement au moment du paiement. SiteFooter porte la colonne « روابط قانونية ». */}

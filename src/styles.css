@@ -1,4 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@600;700&display=swap");
 
 :root {
   --bg-main: #080909;
@@ -2002,40 +2002,12 @@ body,
   max-width: none;
   overflow: hidden;
   padding: 70px max(20px, calc((100% - 1840px) / 2)) 80px;
-  background:
-    radial-gradient(circle at 50% 8%, rgba(216, 163, 62, 0.13), transparent 34%),
-    radial-gradient(circle at 12% 22%, rgba(216, 163, 62, 0.09), transparent 26%),
-    linear-gradient(180deg, #fbf6ed 0%, #f6eedf 100%);
-  color: #0d1013;
+  background: linear-gradient(180deg, #F9F4EC 0%, #F2E8D8 100%);
+  color: #2A1C08;
 }
 
 .gv-packages::before,
-.gv-packages::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.08;
-}
-
-.gv-packages::before {
-  top: 0;
-  right: -90px;
-  width: 360px;
-  height: 360px;
-  border: 28px double #d8a33e;
-  border-radius: 50% 50% 4px 4px;
-  transform: rotate(45deg);
-}
-
-.gv-packages::after {
-  left: -40px;
-  bottom: -70px;
-  width: 540px;
-  height: 190px;
-  background: url("/landingpage/hero-kaaba-premium.webp") center bottom / cover no-repeat;
-  filter: sepia(0.45);
-  opacity: 0.09;
-}
+.gv-packages::after { display: none; }
 
 .gv-packages__header {
   position: relative;
@@ -2048,15 +2020,19 @@ body,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 28px;
-  margin-bottom: 4px;
-  color: #b88732;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(154, 113, 40, 0.4);
+  background: linear-gradient(135deg, #F7EED8 0%, #EEE0C0 100%);
+  box-shadow: 0 4px 14px rgba(100, 70, 20, 0.14);
+  color: #7E5B1C;
 }
 
 .gv-section-kicker .icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
 }
 
 .gv-packages__header > button {
@@ -2078,18 +2054,19 @@ body,
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 26px;
-  color: #15100c;
-  font-size: clamp(1.4rem, 2.1vw, 2rem);
-  font-weight: 900;
-  line-height: 1.2;
+  gap: 20px;
+  font-family: "Aref Ruqaa", serif;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2A1C08;
 }
 
 .gv-packages__header p {
   margin: 12px 0 0;
-  color: #6a5640;
-  font-size: clamp(1rem, 1.25vw, 1.35rem);
-  font-weight: 700;
+  color: #5F5444;
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  font-weight: 500;
 }
 
 .gv-packages h2::before,
@@ -2097,8 +2074,8 @@ body,
 .gv-services h2::before,
 .gv-services h2::after {
   content: "";
-  width: clamp(68px, 8vw, 140px);
-  height: 1px;
+  width: clamp(50px, 7vw, 110px);
+  height: 1.5px;
   background: linear-gradient(90deg, transparent, #d8a33e, transparent);
 }
 
@@ -2106,8 +2083,214 @@ body,
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 1.6vw, 30px);
+  grid-template-columns: repeat(3, minmax(0, 320px));
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  justify-content: center;
+}
+
+/* ---- Light cards (packages section · image 2 style) ---- */
+
+.gv-arch-frame {
+  background: transparent;
+  border-radius: 20px;
+  animation: gv-rise 0.7s ease both;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 440px;
+  box-shadow: 0 20px 50px rgba(60, 40, 10, 0.13), 0 4px 16px rgba(60, 40, 10, 0.07);
+}
+
+.gv-arch-frame:nth-child(2) { animation-delay: 0.12s; }
+.gv-arch-frame:nth-child(3) { animation-delay: 0.24s; }
+
+.gv-arch-frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(60, 40, 10, 0.18), 0 6px 20px rgba(60, 40, 10, 0.1);
+}
+
+.gv-arch-frame:focus-visible {
+  outline: 3px solid #9A7128;
+  outline-offset: 4px;
+}
+
+.gv-arch-card {
+  margin: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(180, 150, 90, 0.22);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(170deg, #FFFFFF 0%, #FBF7F0 55%, #F5EEE0 100%);
+}
+
+/* Photo en haut */
+.gv-arch-card__photo {
+  position: absolute;
+  inset: 0;
+  height: 52%;
+  background-size: cover;
+  background-position: center top;
+  border-radius: 20px 20px 0 0;
+}
+
+.gv-arch-card__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 55%,
+    rgba(251, 247, 240, 0.85) 80%,
+    rgba(251, 247, 240, 1) 100%
+  );
+}
+
+/* Badge icone — masqué */
+.gv-arch-card__icon-ring {
+  display: none;
+}
+
+.gv-arch-card__icon-ring > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F7EED8 0%, #EDE0C4 100%);
+  border: 1px solid rgba(154, 113, 40, 0.4);
+  box-shadow: 0 4px 14px rgba(60, 40, 10, 0.16);
+  color: #7E5B1C;
+}
+
+.gv-arch-card__icon-ring .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Corps — fond clair */
+.gv-arch-card__body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 14px;
+  background: transparent;
+  border-radius: 0 0 20px 20px;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.gv-arch-card__title {
+  margin: 0 0 10px;
+  font-family: "Noto Kufi Arabic", "Cairo", serif;
+  font-size: clamp(1rem, 1.15vw, 1.3rem);
+  font-weight: 800;
+  color: #2A1C08;
+  text-align: center;
+  line-height: 1.3;
+  padding-top: 0;
+  border-top: none;
+  text-shadow: none;
+}
+
+.gv-arch-card__feats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gv-arch-card__feats li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(0.72rem, 0.78vw, 0.85rem);
+  color: #5F5444;
+  line-height: 1.3;
+  direction: rtl;
+}
+
+.gv-arch-card__feat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(154, 113, 40, 0.1);
+  border: 1px solid rgba(154, 113, 40, 0.28);
+  color: #9A7128;
+}
+
+.gv-arch-card__feat-icon .icon {
+  width: 11px;
+  height: 11px;
+}
+
+.gv-arch-card__footer {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.gv-arch-card__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  color: #5F5444;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gv-arch-card__price b {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+  font-weight: 700;
+  color: #2A1C08;
+  line-height: 1;
+}
+
+.gv-arch-card__btn {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1a0f04 0%, #2d1a08 100%);
+  box-shadow: inset 0 0 0 1px rgba(220, 165, 48, 0.3);
+  color: #F3DDA8;
+  font-size: clamp(0.82rem, 0.9vw, 1rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s;
+  font-family: inherit;
+  box-shadow: 0 4px 14px rgba(20, 10, 2, 0.35);
+}
+
+.gv-arch-card__btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.gv-arch-card__btn .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .gv-empty {
@@ -2643,9 +2826,9 @@ body,
   grid-column: span 2;
   justify-items: center;
   align-content: start;
-  gap: 8px;
-  min-height: 96px;
-  padding: 0 12px;
+  gap: 2px;
+  min-height: 60px;
+  padding: 0 8px;
   line-height: 1.25;
   border-inline-start: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -2657,9 +2840,9 @@ body,
 
 .gv-travel-card--standard .gv-travel-card__features--controls label {
   grid-column: auto;
-  gap: 5px;
-  min-height: 50px;
-  padding: 0 12px;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 8px;
 }
 
 .gv-travel-card--standard .gv-travel-card__features--controls label:nth-child(4),
@@ -2678,10 +2861,11 @@ body,
   align-items: center;
   justify-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   color: #fff4df;
   font-size: clamp(0.86rem, 0.82vw, 1rem);
   font-weight: 900;
+  margin-bottom: 0;
 }
 
 .gv-travel-card--standard .gv-travel-field-title {
@@ -3158,249 +3342,455 @@ body,
   background: linear-gradient(90deg, transparent, #c99b48, transparent);
 }
 
+/* ══════════════════════════════════════════════════════
+   رحلاتنا — Boarding pass cards · Luxe beige theme
+   ══════════════════════════════════════════════════════ */
+
+/* Bronze gradient text utility */
+.bronze {
+  background: linear-gradient(180deg, #B8873A 0%, #7E5B1C 50%, #4A3310 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .gv-rowad-travel {
   position: relative;
-  max-width: 1680px;
   margin: 0 auto 32px;
-  padding: 16px;
-  overflow: visible;
-  border: 1px solid rgba(233, 190, 96, 0.72);
-  border-radius: 24px;
-  background: #071016;
-  box-shadow: 0 22px 52px rgba(40, 28, 11, 0.22);
+  padding: 32px 20px 40px;
+  overflow: hidden;
+  background: #C8B08A;
   isolation: isolate;
 }
 
-.gv-rowad-travel:last-child {
-  margin-bottom: 0;
-}
-
+/* Blurred Kaaba background image */
 .gv-rowad-travel::before {
+  display: block;
   content: "";
   position: absolute;
-  inset: -28px;
-  z-index: -2;
-  background: var(--rowad-travel-bg) center center / cover no-repeat;
-  filter: blur(16px);
-  opacity: 0.72;
-  transform: scale(1.06);
+  inset: -20px;
+  z-index: 0;
+  background-image: var(--rowad-travel-bg, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) brightness(1.05) saturate(0.5);
+  pointer-events: none;
 }
 
+/* Light cream tint overlay */
 .gv-rowad-travel::after {
+  display: block;
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 18% 10%, rgba(246, 214, 126, 0.22), transparent 28%),
-    linear-gradient(135deg, rgba(7, 10, 12, 0.68) 0%, rgba(7, 10, 12, 0.92) 52%, rgba(28, 20, 10, 0.84) 100%);
+  z-index: 0;
+  background: rgba(248, 240, 220, 0.72);
+  pointer-events: none;
 }
 
 .gv-rowad-travel__content {
   position: relative;
   z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
 }
 
+/* ── Section header ── */
+
 .gv-rowad-travel__header {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  color: #fff5df;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
   text-align: center;
 }
 
-.gv-rowad-travel__header > span {
+.gv-rowad-travel__origin-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 26px;
-  padding: 0 13px;
-  border: 1px solid rgba(246, 214, 126, 0.58);
+  gap: 8px;
+  padding: 6px 20px;
+  border: 1px solid rgba(154, 113, 40, 0.45);
   border-radius: 999px;
-  background: rgba(246, 214, 126, 0.14);
-  color: #f7d77f;
-  font-size: 0.78rem;
-  font-weight: 900;
+  background: rgba(223, 203, 166, 0.45);
+  color: #5A3E12;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.gv-rowad-travel__cube-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F7EED8 0%, #EDE0C4 100%);
+  border: 1px solid rgba(154, 113, 40, 0.4);
+  box-shadow: 0 4px 14px rgba(60, 40, 10, 0.14);
 }
 
 .gv-rowad-travel__header h2 {
   margin: 0;
-  color: #fff9ea;
-  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  font-family: "Aref Ruqaa", serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #B8873A 0%, #7E5B1C 50%, #4A3310 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .gv-rowad-travel__header h2::before,
 .gv-rowad-travel__header h2::after {
-  background: linear-gradient(90deg, transparent, #f1d27c, transparent);
+  content: "";
+  display: block;
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, #9A7128, transparent);
+}
+
+.gv-rowad-travel__header h2::after {
+  background: linear-gradient(270deg, #9A7128, transparent);
 }
 
 .gv-rowad-travel__header p {
   max-width: 650px;
-  margin: 0;
-  color: rgba(255, 248, 232, 0.78);
-  font-size: 0.86rem;
-  font-weight: 800;
-  line-height: 1.6;
+  margin: 4px 0 0;
+  color: #7E5B1C;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
+
+/* ── Grid : 2 cartes centrées ── */
 
 .gv-travel-grid--rowad {
-  max-width: 1620px;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 420px);
+  gap: 28px;
+  justify-content: center;
 }
+
+/* ── Boarding-pass card ── */
 
 .gv-travel-card--rowad {
-  border-color: rgba(246, 214, 126, 0.9);
-  background:
-    linear-gradient(180deg, rgba(20, 23, 24, 0.96) 0%, rgba(4, 6, 8, 0.98) 100%);
+  border: 1px solid rgba(166, 124, 52, 0.42);
+  border-radius: 26px;
+  background: linear-gradient(165deg, #FBF6EC 0%, #F5ECDB 55%, #EFE2C9 100%);
   box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.34),
-    0 0 0 1px rgba(255, 232, 151, 0.18) inset;
+    0 34px 60px -34px rgba(110, 80, 30, 0.45),
+    0 0 0 6px rgba(214, 184, 130, 0.18);
+  overflow: visible;
 }
 
-@keyframes gvRowadBadgePulse {
-  0%, 100% {
-    transform: translateY(-50%) scale(1);
-    box-shadow: 0 0 0 0 rgba(246, 214, 126, 0.34);
-  }
-  50% {
-    transform: translateY(-50%) scale(1.035);
-    box-shadow: 0 0 0 8px rgba(246, 214, 126, 0);
-  }
-}
+.gv-travel-card--rowad::after { display: none; }
 
-.gv-rowad-travel__origin-badge {
-  position: absolute;
-  z-index: 6;
-  top: 0;
-  right: 34px;
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 18px;
-  border: 1px solid rgba(246, 214, 126, 0.72);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(39, 38, 30, 0.96), rgba(21, 22, 18, 0.98));
-  color: #f7d77f;
-  font-size: 0.86rem;
-  font-weight: 900;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
-  transform: translateY(-50%);
-  animation: gvRowadBadgePulse 2.4s ease-in-out infinite;
-}
-
-.gv-travel-card--rowad::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  pointer-events: none;
-  border-radius: inherit;
-  background:
-    linear-gradient(145deg, rgba(255, 236, 176, 0.18), transparent 28%, transparent 72%, rgba(216, 163, 62, 0.14));
-}
-
+/* Photo */
 .gv-travel-card--rowad .gv-travel-card__media {
   min-height: 180px;
-  border-radius: inherit;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
 }
 
 .gv-travel-card--rowad .gv-travel-card__media::before {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 34%, rgba(6, 8, 10, 0.98) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.02) 54%);
+  background: linear-gradient(180deg, transparent 55%, rgba(247, 239, 224, 0.92) 100%);
+  z-index: 1;
 }
 
-.gv-travel-card__brand {
+/* ROWAD · N label */
+.gv-travel-card__media .gv-travel-card__rowad-label {
   position: absolute;
   z-index: 3;
-  left: 18px;
-  top: 18px;
+  top: 14px;
+  left: 14px;
+  right: unset;
   display: inline-flex;
   align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(10, 6, 2, 0.5);
+  color: rgba(252, 230, 160, 0.9);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  min-width: unset;
+  min-height: unset;
+  box-shadow: none;
+}
+
+/* Duration seal — 100px circle */
+.gv-travel-card__media .gv-travel-card__duration-badge {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(248, 241, 228, 0.9);
+  border: 2px solid rgba(154, 113, 40, 0.6);
+  box-shadow:
+    inset 0 0 0 3px rgba(248, 241, 228, 0.9),
+    inset 0 0 0 4px rgba(154, 113, 40, 0.35),
+    0 4px 14px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  min-height: 34px;
-  padding: 0 15px;
-  border: 1px solid rgba(246, 214, 126, 0.72);
-  border-radius: 999px;
-  background: rgba(7, 10, 12, 0.72);
-  color: #f5d77e;
-  font-size: 0.9rem;
-  font-style: normal;
-  font-weight: 900;
-  backdrop-filter: blur(8px);
+  gap: 2px;
+  padding: 0;
+  min-width: unset;
+  min-height: unset;
+  color: #2A2114;
+  font-size: unset;
 }
 
+.gv-travel-card__duration-badge b {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, #B8873A 0%, #7E5B1C 50%, #4A3310 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gv-travel-card__duration-badge small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7E5B1C;
+  line-height: 1;
+}
+
+/* Body */
 .gv-travel-card--rowad .gv-travel-card__body {
-  padding: 12px 16px 12px;
-  background:
-    radial-gradient(circle at 50% 118%, rgba(246, 214, 126, 0.18), transparent 42%),
-    linear-gradient(180deg, #071014 0%, #040608 100%);
+  padding: 10px 14px 0;
+  background: transparent;
 }
 
+/* Controls grid — 3 columns */
 .gv-travel-card--rowad .gv-travel-card__features--controls {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   row-gap: 0;
+  gap: 0;
 }
 
 .gv-travel-card--rowad .gv-travel-card__features--controls label {
   grid-column: auto;
   min-height: 56px;
-  gap: 4px;
-  padding: 0 6px;
-}
-
-.gv-travel-card--rowad .gv-travel-card__features--controls label:nth-child(3),
-.gv-travel-card--rowad .gv-travel-card__features--controls label:nth-child(5) {
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 3px;
+  padding: 8px 12px;
+  border-inline-start: none;
+  border-bottom: 1px solid rgba(154, 113, 40, 0.2);
 }
 
 .gv-travel-card--rowad .gv-travel-card__features--controls label:last-child {
   border-inline-start: 0;
+  border-bottom: none;
+}
+
+.gv-travel-card--rowad .gv-travel-field-title {
+  color: #7E5B1C;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
 }
 
 .gv-travel-card--rowad .gv-travel-card__features--controls strong {
-  font-size: clamp(0.68rem, 0.64vw, 0.8rem);
+  font-size: 0.8rem;
+  color: #7E5B1C;
+  font-weight: 600;
 }
 
 .gv-travel-card--rowad .gv-travel-card__features--controls input,
 .gv-travel-card--rowad .gv-travel-card__features--controls select,
 .gv-travel-card--rowad .gv-travel-card__features--controls .gv-fixed-select {
-  width: min(100%, 150px);
-  min-height: 28px;
-  padding: 0 8px;
-  font-size: clamp(0.62rem, 0.6vw, 0.76rem);
+  width: 100%;
+  min-height: 26px;
+  padding: 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(154, 113, 40, 0.45);
+  border-radius: 0;
+  color: #2A2114;
+  color-scheme: light;
 }
 
 .gv-travel-card--rowad .gv-travel-card__features--controls .gv-travel-field--visa select {
-  width: min(100%, 170px);
-  font-size: clamp(0.58rem, 0.56vw, 0.7rem);
+  font-size: 0.8rem;
+}
+
+.gv-travel-card--rowad .gv-date-range__trigger {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(154, 113, 40, 0.45);
+  border-radius: 0;
+  color: #2A2114;
+  min-height: 36px;
 }
 
 .gv-travel-card--rowad .gv-travel-card__features .icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  color: #9A7128;
 }
+
+/* ── Talon détachable (stub) ── */
 
 .gv-travel-card--rowad .gv-travel-card__divider {
-  margin: 7px 0;
+  position: relative;
+  margin: 14px -20px 0;
+  border-top: 2px dashed rgba(154, 113, 40, 0.4);
+  background: none;
+  overflow: visible;
 }
 
-.gv-travel-card--rowad .gv-travel-card__footer p {
-  font-size: 0.78rem;
+/* Encoches rondes aux extrémités */
+.gv-travel-card--rowad .gv-travel-card__divider::before,
+.gv-travel-card--rowad .gv-travel-card__divider::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #EDE3D0;
+  z-index: 2;
+}
+.gv-travel-card--rowad .gv-travel-card__divider::before { right: -17px; }
+.gv-travel-card--rowad .gv-travel-card__divider::after  { left:  -17px; }
+
+/* Footer stub */
+.gv-travel-card--rowad .gv-travel-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -20px;
+  padding: 14px 20px 16px;
+  background: linear-gradient(170deg, #EADCC0, #DFCBA6);
+  border-radius: 0 0 26px 26px;
+  border-top: none;
 }
 
-.gv-travel-card--rowad .gv-travel-card__footer b {
-  font-size: clamp(1.55rem, 1.8vw, 2.1rem);
+/* Prix */
+.gv-travel-card__price-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
 }
 
-.gv-travel-card--rowad .gv-travel-card__footer button {
-  min-width: 150px;
-  min-height: 38px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #ffe79e 0%, #d8a33e 100%);
+.gv-travel-card__price-info > span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6E4E14;
+  line-height: 1.3;
+}
+
+.gv-travel-card__price-info > b {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, #B8873A 0%, #7E5B1C 50%, #4A3310 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gv-travel-card__price-info > b small {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #7E5B1C;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: #7E5B1C;
+  margin-inline-start: 2px;
+}
+
+/* Code-barres décoratif */
+.gv-travel-card__barcode {
+  flex: 1;
+  height: 40px;
+  min-width: 60px;
+  background: repeating-linear-gradient(
+    90deg,
+    #5A3E12 0, #5A3E12 2px,
+    transparent 2px, transparent 4px,
+    #5A3E12 4px, #5A3E12 5px,
+    transparent 5px, transparent 8px,
+    #5A3E12 8px, #5A3E12 11px,
+    transparent 11px, transparent 13px,
+    #5A3E12 13px, #5A3E12 14px,
+    transparent 14px, transparent 18px,
+    #5A3E12 18px, #5A3E12 21px,
+    transparent 21px, transparent 25px
+  );
+  opacity: 0.35;
+  border-radius: 3px;
+}
+
+/* Bouton حجز */
+.gv-travel-card--rowad .gv-travel-card__book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 168px;
+  height: 56px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #241808 0%, #3A2A12 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(220, 165, 48, 0.4);
+  color: #F3DDA8;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s;
+  transform: none;
+  white-space: nowrap;
+  min-width: unset;
+  min-height: unset;
+  padding: 0 16px;
+}
+
+.gv-travel-card--rowad .gv-travel-card__book-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1200px) {
+  .gv-travel-grid--rowad {
+    grid-template-columns: repeat(2, minmax(0, 540px));
+  }
+}
+
+@media (max-width: 768px) {
+  .gv-travel-grid--rowad {
+    grid-template-columns: 1fr;
+  }
+  .gv-rowad-travel__header h2 { font-size: 52px; }
+  .gv-rowad-travel__header h2::before,
+  .gv-rowad-travel__header h2::after { width: 60px; }
+  .gv-travel-card--rowad .gv-travel-card__features--controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gv-travel-card--rowad .gv-travel-card__book-btn { width: 130px; height: 46px; font-size: 0.9rem; }
 }
 
 .gv-travel-packages__standard {

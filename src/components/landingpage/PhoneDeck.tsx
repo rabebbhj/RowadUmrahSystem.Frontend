@@ -12,7 +12,10 @@ import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 // Ce sont les memes fichiers que la section « تطبيق روّاد » : ce que le visiteur voit ici, il le
 // retrouvera a l'identique apres l'installation.
 
-const appScreen = (name: string) => `${import.meta.env.BASE_URL}app-screens/${name}.webp`;
+const appScreen = (name: string) => {
+  const ext = name.startsWith("rowad-") ? "png" : "webp";
+  return `${import.meta.env.BASE_URL}app-screens/${name}.${ext}`;
+};
 
 export type DeckScreen = {
   id: string;
@@ -27,11 +30,9 @@ export type DeckScreen = {
 
 /** Les cinq ecrans du paquet, dans l'ordre de la maquette. */
 export const deckScreens: DeckScreen[] = [
-  { id: "tawaf", screen: "tawaf", alt: "عدّاد الطواف التلقائي", statusColor: "#1F1C17" },
-  { id: "manasik", screen: "manasik", alt: "خريطة المناسك", statusColor: "#2C251A" },
-  { id: "gate", screen: "gate", alt: "احفظ بابك وفندقك", statusColor: "#1E1B16" },
-  { id: "assistant", screen: "assistant", alt: "مساعد روّاد", statusColor: "#F7F2EC", light: true },
-  { id: "docs", screen: "docs", alt: "صوّر جوازك والباقي علينا", statusColor: "#2C251A" }
+  { id: "ihram", screen: "rowad-ihram", alt: "الإحرام — المرحلة 1 من 6", statusColor: "#2C1A0A" },
+  { id: "sai", screen: "rowad-sai", alt: "السعي — الأشواط السبعة", statusColor: "#F3E8D5", light: true },
+  { id: "screen4", screen: "rowad-screen4", alt: "روّاد — تجربة العمرة الكاملة", statusColor: "#2C251A" }
 ];
 
 /** La duree d'une carte au centre. Les indicateurs en CSS utilisent la meme valeur. */

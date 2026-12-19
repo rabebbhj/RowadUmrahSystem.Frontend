@@ -64,55 +64,6 @@ export function SiteFooter({ onOpenLegal, onBook }: Props) {
         <div className="rwf__body">
 
 
-          {/* Carte d'appel a l'action. */}
-          <section className="rwf-cta">
-            <span className="rwf-cta__arch">
-              {/* hero-kaaba-premium.png est deja chargee en haut de la page : la reutiliser ici
-                  ne coute aucun telechargement. */}
-              <img src={landingAsset("hero-kaaba-premium.webp")} alt="الكعبة المشرفة" decoding="async" />
-            </span>
-
-            <div className="rwf-cta__copy">
-              <b>رحلتك القادمة تبدأ من هنا</b>
-              <span>نرافقك من الكويت حتى تقف أمام الكعبة، خطوة بخطوة.</span>
-              <span className="rwf-cta__actions">
-                <button type="button" className="rwf-cta__book" onClick={onBook}>
-                  احجز رحلتك
-                  <span className="rwf-cta__arrow"><ArrowLeftIcon className="icon" /></span>
-                </button>
-                <a className="rwf-cta__whatsapp" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon className="icon" />
-                  واتساب
-                </a>
-              </span>
-            </div>
-
-            {/* Le trajet Koweit -> La Mecque. Decoratif : rien a lire pour un lecteur d'ecran. */}
-            <span className="rwf-route" aria-hidden="true">
-              {/* Le repere garde une taille fixe et se centre : sur un ecran etroit la carte
-                  s'elargit sans etirer l'arc, qui se decalerait alors de l'avion. */}
-              <span className="rwf-route__track" style={{ width: routeSize.width, height: routeSize.height }}>
-                <svg className="rwf-route__arc" viewBox={`0 0 ${routeSize.width} ${routeSize.height}`}>
-                  <path d={routePath} fill="none" stroke="#C9A04F" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />
-                </svg>
-                <span className="rwf-route__plane" style={{ offsetPath: `path("${routePath}")` }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" transform="rotate(-90 12 12)" />
-                  </svg>
-                </span>
-                <span className="rwf-route__from">
-                  <span className="rwf-route__dot" />
-                  <b>الكويت</b>
-                </span>
-                <span className="rwf-route__to">
-                  <span className="rwf-route__square" />
-                  <b>مكة المكرمة</b>
-                </span>
-                <span className="rwf-route__tag">نرافقك في كل الطريق</span>
-              </span>
-            </span>
-          </section>
-
           {/* Les cinq colonnes. */}
           <div className="rwf-grid">
             <section className="rwf-brand">
@@ -120,7 +71,10 @@ export function SiteFooter({ onOpenLegal, onBook }: Props) {
                 <span className="rwf-brand__logo">
                   <img src={landingAsset("company-logo.png")} alt="شعار روّاد للعمرة" decoding="async" />
                 </span>
-                <b>روّاد العمرة</b>
+                <span>
+                  <b>روّاد العمرة</b>
+                  <div className="rwf-brand__sub">للعمرة - الكويت</div>
+                </span>
               </span>
               <p>رحلات عمرة من الكويت بأعلى معايير الراحة والثقة، من الحجز حتى العودة.</p>
               <ul className="rwf-socials">
@@ -150,21 +104,31 @@ export function SiteFooter({ onOpenLegal, onBook }: Props) {
             </nav>
 
             <section className="rwf-col rwf-contact" id="rowad-contact" aria-label="تواصل معنا">
-              <span className="rwf-col__title">تواصل معنا</span>
-              <a className="rwf-contact__mail" href="mailto:info@ruwadomra.com">info@ruwadomra.com</a>
+              <span className="rwf-col__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                تواصل معنا
+              </span>
+              <a className="rwf-contact__mail" href="mailto:info@ruwadomra.com">
+                <span className="rwf-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                info@ruwadomra.com
+              </a>
               {/* Chaque numero est isole en lecture latine : sans cela le « + » et les chiffres
                   se reorganisent dans une page de droite a gauche. */}
-              <span className="rwf-contact__phones">
-                {phones.map((phone) => (
-                  <a key={phone} dir="ltr" href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
-                ))}
-              </span>
+              <div className="rwf-contact__phones-row">
+                <span className="rwf-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.46 2 2 0 0 1 3.59 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span className="rwf-contact__phones">
+                  {phones.map((phone) => (
+                    <a key={phone} dir="ltr" href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
+                  ))}
+                </span>
+              </div>
               <a
                 className="rwf-contact__address"
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`}
                 target="_blank"
                 rel="noreferrer"
               >
+                <span className="rwf-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
                 الكويت، الفروانية، شارع حبيب مناور — مجمّع العربيد جاليري، مكتب 5
                 <span className="rwf-contact__out" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
