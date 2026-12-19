@@ -2123,6 +2123,333 @@ body,
   font-weight: 900;
 }
 
+/* ═══════════════════════════════════════════════════════
+   Islamic Arch Cards — أفضل الباقات — v2
+   ═══════════════════════════════════════════════════════ */
+.gv-arch-force{display:none}
+
+.gv-packages--arch h2 {
+  display: block;
+  font-size: clamp(1.9rem, 3.2vw, 3.25rem);
+  font-weight: 700;
+  color: #1b1711;
+  gap: 0;
+}
+
+.gv-packages--arch h2::before,
+.gv-packages--arch h2::after {
+  display: none;
+}
+
+.gv-packages--arch .gv-packages__header p {
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  color: #947044;
+  font-weight: 500;
+}
+
+.gv-arch-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  color: #b78632;
+}
+
+.gv-arch-kicker__rule {
+  display: block;
+  width: 60px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #d4a64e);
+}
+
+.gv-arch-kicker__rule:last-child {
+  transform: rotate(180deg);
+}
+
+.gv-arch-kicker__icon {
+  display: flex;
+  align-items: center;
+}
+
+.gv-arch-kicker__icon .icon {
+  width: 32px;
+  height: 32px;
+}
+
+.gv-arch-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 360px));
+  justify-content: center;
+  align-items: end;
+  gap: 24px;
+  max-width: 1180px;
+  margin: 36px auto 0;
+}
+
+.gv-arch-wrapper {
+  position: relative;
+  filter: drop-shadow(0 16px 24px rgba(90, 60, 15, 0.18));
+  transition: transform 350ms ease, filter 350ms ease;
+}
+
+.gv-arch-wrapper.is-clickable {
+  cursor: pointer;
+}
+
+.gv-arch-wrapper:hover {
+  transform: translateY(-7px);
+  filter: drop-shadow(0 24px 36px rgba(90, 60, 15, 0.26));
+}
+
+.gv-arch-card {
+  position: relative;
+  width: 340px;
+  height: 680px;
+  background: linear-gradient(155deg, #33271b 0%, #241c13 35%, #1b1711 70%, #13110e 100%);
+  color: #fff9ef;
+  isolation: isolate;
+  clip-path: path("M 170,3.4 C 149.6,47.6 125.8,51 91.8,71.4 C 57.6,91.8 37.4,115.6 34,139.4 C 10.2,153 1.7,190.4 1.7,224.4 L 1.7,646 Q 1.7,676.6 27.2,676.6 L 312.8,676.6 Q 338.3,676.6 338.3,646 L 338.3,224.4 C 338.3,190.4 329.8,153 306,139.4 C 302.6,115.6 285.6,91.8 248.2,71.4 C 214.2,51 190.4,47.6 170,3.4 Z");
+}
+
+.gv-arch-card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 47%;
+  background-size: cover;
+  background-position: center top;
+  transition: transform 500ms ease;
+}
+
+.gv-arch-wrapper:hover .gv-arch-card__image {
+  transform: scale(1.04);
+}
+
+.gv-arch-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 28%,
+    rgba(27, 23, 17, 0.08) 42%,
+    rgba(27, 23, 17, 0.72) 68%,
+    #1b1711 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gv-arch-card__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 42%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 22px 32px;
+  direction: rtl;
+}
+
+.gv-arch-card__title {
+  margin: 0 0 2px;
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+  font-weight: 700;
+  color: #fff9ef;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.gv-arch-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e8c477;
+  margin: 10px 0 14px;
+  width: 100%;
+}
+
+.gv-arch-ornament__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 196, 119, 0.7), transparent);
+}
+
+.gv-arch-ornament__gem {
+  font-size: 9px;
+  color: #e8c477;
+  flex-shrink: 0;
+}
+
+.gv-arch-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  flex: 1;
+}
+
+.gv-arch-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff9ef;
+  font-size: 15px;
+  line-height: 1.5;
+  direction: rtl;
+}
+
+.gv-arch-feature__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #e8c477;
+}
+
+.gv-arch-feature__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.gv-arch-price-rule {
+  width: 85%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 166, 78, 0.5), transparent);
+  margin: 12px 0 10px;
+  flex-shrink: 0;
+}
+
+.gv-arch-price {
+  text-align: center;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.gv-arch-price__label {
+  display: block;
+  font-size: 14px;
+  color: #e8c477;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.gv-arch-price__amount {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  direction: ltr;
+}
+
+.gv-arch-price__value {
+  font-size: clamp(2.5rem, 3.5vw, 3.5rem);
+  font-weight: 700;
+  color: #f8d58c;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gv-arch-price__currency {
+  font-size: 17px;
+  color: #e8c477;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.gv-arch-cta-wrap {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.gv-arch-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  border-radius: 15px;
+  border: 1px solid #ffe5aa;
+  background: linear-gradient(135deg, #f9e0a5 0%, #e9c477 45%, #c8963f 100%);
+  color: #21170c;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    0 6px 18px rgba(184, 134, 50, 0.15);
+  transition: all 250ms ease;
+  direction: rtl;
+}
+
+.gv-arch-cta:hover {
+  background: linear-gradient(135deg, #fde8b0 0%, #f3ce7e 45%, #d4a040 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    0 10px 24px rgba(184, 134, 50, 0.28);
+  transform: translateY(-2px);
+}
+
+.gv-arch-cta .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.gv-arch-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 680px;
+  pointer-events: none;
+  z-index: 10;
+  overflow: visible;
+}
+
+@media (max-width: 1120px) {
+  .gv-arch-grid {
+    grid-template-columns: repeat(2, 340px);
+  }
+}
+
+@media (max-width: 740px) {
+  .gv-arch-grid {
+    grid-template-columns: 300px;
+  }
+
+  .gv-arch-card {
+    width: 300px;
+    height: 600px;
+    clip-path: path("M 150,3 C 132,42 111,45 81,63 C 48,81 33,102 30,123 C 9,135 1.5,168 1.5,198 L 1.5,570 Q 1.5,597 24,597 L 276,597 Q 298.5,597 298.5,570 L 298.5,198 C 298.5,168 291,135 270,123 C 267,102 252,81 219,63 C 189,45 168,42 150,3 Z");
+  }
+
+  .gv-arch-border {
+    width: 300px;
+    height: 600px;
+  }
+
+  .gv-arch-card__body {
+    padding: 12px 16px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-arch-wrapper,
+  .gv-arch-card__image,
+  .gv-arch-cta {
+    transition: none;
+  }
+}
+
 .gv-card,
 .gv-travel-card {
   position: relative;

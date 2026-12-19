@@ -1989,67 +1989,107 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
       </section>
       */}
 
-      <section className="gv-packages" id="gv-packages">
+      <section className="gv-packages gv-packages--arch" id="gv-packages">
         <div className="gv-packages__header">
-          <span className="gv-section-kicker"><MosqueIcon className="icon icon-sm" /></span>
+          <div className="gv-arch-kicker" aria-hidden="true">
+            <span className="gv-arch-kicker__rule" />
+            <span className="gv-arch-kicker__icon"><MosqueIcon className="icon icon-sm" /></span>
+            <span className="gv-arch-kicker__rule" />
+          </div>
           <h2>أفضل الباقات</h2>
-          <p>رحلات مصممة بعناية لرحلتك الإيمانية</p>
+          <p>باقات مختارة بعناية لرحلتك الإيمانية</p>
           {hasActiveFilters && (
-            <button type="button" onClick={resetFilters}>
-              إلغاء الفلتر
-            </button>
+            <button type="button" onClick={resetFilters}>إلغاء الفلتر</button>
           )}
         </div>
-        <div className="gv-package-grid">
-          {filteredPackages.map((program) => (
-            <article
-              className={`gv-card ${program.type === "travel" ? "is-clickable" : ""}`}
+
+        <div className="gv-arch-grid">
+          {filteredPackages.map((program, index) => (
+            <div
               key={program.badge}
+              className={`gv-arch-wrapper${program.type === "travel" ? " is-clickable" : ""}`}
               onClick={() => openPackageView(program.type)}
             >
-              <div className="gv-card__media" style={{ backgroundImage: `url(${program.image})` }}>
-                <span className="gv-card__badge">
-                  {program.type === "travel" ? <ArrowRightIcon className="icon icon-sm" /> : null}
-                  {program.type === "visa" ? <DocumentIcon className="icon icon-sm" /> : null}
-                  {program.type === "corporate" ? <UsersIcon className="icon icon-sm" /> : null}
-                  {program.badge}
-                </span>
-                <p className={`gv-card__image-text gv-card__image-text--${program.type}`}>
-                  {program.imageText.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </p>
-              </div>
-              <div className="gv-card__body">
-                <div className="gv-card__features">
-                  {program.features.map((feature, index) => (
-                    <span key={feature}>
-                      {index === 0 && program.type === "travel" ? <ArrowRightIcon className="icon icon-sm" /> : null}
-                      {index === 0 && program.type === "visa" ? <DocumentIcon className="icon icon-sm" /> : null}
-                      {index === 0 && program.type === "corporate" ? <CalendarIcon className="icon icon-sm" /> : null}
-                      {index > 0 ? packageFeatureIcons[index] : null}
-                      {feature}
-                    </span>
-                  ))}
+              {/* Card content clipped to Islamic arch shape via CSS path() */}
+              <div className="gv-arch-card">
+                <div
+                  className="gv-arch-card__image"
+                  style={{ backgroundImage: `url(${program.image})` }}
+                />
+                <div className="gv-arch-card__overlay" />
+                <div className="gv-arch-card__body">
+                  <h3 className="gv-arch-card__title">{program.badge}</h3>
+                  <div className="gv-arch-ornament" aria-hidden="true">
+                    <span className="gv-arch-ornament__rule" />
+                    <span className="gv-arch-ornament__gem">◆</span>
+                    <span className="gv-arch-ornament__rule" />
+                  </div>
+                  <div className="gv-arch-features">
+                    {program.features.map((feature, fi) => (
+                      <div key={feature} className="gv-arch-feature">
+                        <span className="gv-arch-feature__icon" aria-hidden="true">
+                          {fi === 0 && program.type === "travel" && <PlaneIcon className="icon icon-sm" />}
+                          {fi === 0 && program.type === "visa" && <DocumentIcon className="icon icon-sm" />}
+                          {fi === 0 && program.type === "corporate" && <UsersIcon className="icon icon-sm" />}
+                          {fi === 1 && <BedIcon className="icon icon-sm" />}
+                          {fi === 2 && <MosqueIcon className="icon icon-sm" />}
+                          {fi === 3 && <HeadsetIcon className="icon icon-sm" />}
+                        </span>
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="gv-arch-price-rule" aria-hidden="true" />
+                  <div className="gv-arch-price">
+                    <span className="gv-arch-price__label">تبدأ من</span>
+                    <div className="gv-arch-price__amount">
+                      <span className="gv-arch-price__value">{program.price}</span>
+                      <span className="gv-arch-price__currency">د.ك</span>
+                    </div>
+                  </div>
+                  <div className="gv-arch-cta-wrap">
+                    <button
+                      type="button"
+                      className="gv-arch-cta"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openPackageView(program.type);
+                      }}
+                    >
+                      <ArrowRightIcon className="icon icon-sm" />
+                      عرض التفاصيل
+                    </button>
+                  </div>
                 </div>
-                <div className="gv-card__divider" />
-                <div className="gv-card__footer">
-                  <p>تبدأ من <b>{program.price}</b> د.ك</p>
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      openPackageView(program.type);
-                    }}
-                  >
-                    <ArrowRightIcon className="icon icon-sm" />
-                    عرض التفاصيل
-                  </button>
-                </div>
               </div>
-            </article>
+
+              {/* Golden border SVG — outside clip-path, traces the arch outline precisely */}
+              <svg
+                className="gv-arch-border"
+                viewBox="0 0 340 680"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id={`gv-arch-gold-${index}`} x1="0" y1="0" x2="340" y2="680" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFF5D6" />
+                    <stop offset="30%" stopColor="#E8C477" />
+                    <stop offset="55%" stopColor="#B78632" />
+                    <stop offset="80%" stopColor="#F8D58C" />
+                    <stop offset="100%" stopColor="#D4A64E" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 170,3.4 C 149.6,47.6 125.8,51 91.8,71.4 C 57.6,91.8 37.4,115.6 34,139.4 C 10.2,153 1.7,190.4 1.7,224.4 L 1.7,646 Q 1.7,676.6 27.2,676.6 L 312.8,676.6 Q 338.3,676.6 338.3,646 L 338.3,224.4 C 338.3,190.4 329.8,153 306,139.4 C 302.6,115.6 285.6,91.8 248.2,71.4 C 214.2,51 190.4,47.6 170,3.4 Z"
+                  stroke={`url(#gv-arch-gold-${index})`}
+                  strokeWidth="3"
+                  fill="none"
+                />
+              </svg>
+            </div>
           ))}
         </div>
+
         {filteredPackages.length === 0 && (
           <div className="gv-empty">لا توجد باقات مطابقة لهذا البحث. جرّب تعديل المدينة أو المدة.</div>
         )}
