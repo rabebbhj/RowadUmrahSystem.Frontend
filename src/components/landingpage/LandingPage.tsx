@@ -2020,6 +2020,18 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
       </section>
       */}
 
+      {/* Hidden SVG defs — arch clip-path used by .gv-arch-card */}
+      <svg style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }} aria-hidden="true">
+        <defs>
+          <clipPath id="gv-arch-clip-340" clipPathUnits="userSpaceOnUse">
+            <path d="M 170,3.4 C 149.6,47.6 125.8,51 91.8,71.4 C 57.6,91.8 37.4,115.6 34,139.4 C 10.2,153 1.7,190.4 1.7,224.4 L 1.7,646 Q 1.7,676.6 27.2,676.6 L 312.8,676.6 Q 338.3,676.6 338.3,646 L 338.3,224.4 C 338.3,190.4 329.8,153 306,139.4 C 302.6,115.6 285.6,91.8 248.2,71.4 C 214.2,51 190.4,47.6 170,3.4 Z" />
+          </clipPath>
+          <clipPath id="gv-arch-clip-300" clipPathUnits="userSpaceOnUse">
+            <path d="M 150,3 C 132,42 111,45 81,63 C 48,81 33,102 30,123 C 9,135 1.5,168 1.5,198 L 1.5,570 Q 1.5,597 24,597 L 276,597 Q 298.5,597 298.5,570 L 298.5,198 C 298.5,168 291,135 270,123 C 267,102 252,81 219,63 C 189,45 168,42 150,3 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       <section className="gv-packages gv-packages--arch" id="gv-packages">
         <div className="gv-packages__header">
           <div className="gv-arch-kicker" aria-hidden="true">
