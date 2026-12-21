@@ -163,8 +163,11 @@ export function SiteHero({ onBook, language, onLanguageChange, languages }: Prop
         </svg>
         <span className="rwh-transition__glow" />
         <span className="rwh-transition__spark" />
-        <button type="button" className="rwh-transition__cue" onClick={() => scrollTo("gv-packages")}>
-          اكتشف باقاتنا
+        <button type="button" className="rwh-transition__cue" onClick={() => scrollTo("gv-packages")} aria-label="اكتشف باقاتنا">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <polyline points="6,9 18,21 30,9"  stroke="#B78632" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+            <polyline points="6,19 18,31 30,19" stroke="#B78632" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.4"/>
+          </svg>
         </button>
       </div>
     </section>
