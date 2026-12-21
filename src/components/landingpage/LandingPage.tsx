@@ -2028,7 +2028,6 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
             <span className="gv-arch-kicker__rule" />
           </div>
           <h2>أفضل الباقات</h2>
-          <p>باقات مختارة بعناية لرحلتك الإيمانية</p>
           {hasActiveFilters && (
             <button type="button" onClick={resetFilters}>إلغاء الفلتر</button>
           )}
