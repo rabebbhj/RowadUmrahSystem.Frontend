@@ -1,0 +1,522 @@
+/* ── Mandoub Mobile App Shell ───────────────────────────────────────────────── */
+
+.m-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--rowad-bg);
+  position: relative;
+  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Header */
+.m-app__header {
+  background: linear-gradient(135deg, #2b1a0f 0%, #352014 100%);
+  color: #f7f1e8;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(43, 26, 15, 0.3);
+}
+
+.m-app__logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--rowad-gold);
+  letter-spacing: 0.5px;
+}
+
+.m-app__welcome {
+  font-size: 12px;
+  color: rgba(247, 241, 232, 0.65);
+  margin-top: 2px;
+}
+
+.m-logout-btn {
+  padding: 6px 14px;
+  background: rgba(247, 241, 232, 0.08);
+  color: rgba(247, 241, 232, 0.75);
+  border: 1px solid rgba(247, 241, 232, 0.18);
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.m-logout-btn:hover {
+  background: rgba(247, 241, 232, 0.14);
+}
+
+/* Content area */
+.m-app__content {
+  flex: 1;
+  padding: 16px;
+  padding-bottom: 84px;
+  overflow-y: auto;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Bottom nav */
+.m-app__nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  border-top: 1px solid var(--rowad-border);
+  display: flex;
+  z-index: 100;
+  box-shadow: 0 -4px 16px rgba(53, 36, 20, 0.08);
+}
+
+.m-nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 8px;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--rowad-muted);
+  font-size: 11px;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+
+.m-nav-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+.m-nav-btn.m-nav-btn--active {
+  color: var(--rowad-gold-dark);
+}
+
+.m-nav-btn.m-nav-btn--active svg {
+  stroke-width: 2.4;
+}
+
+/* ── Balance card ───────────────────────────────────────────────────────────── */
+
+.m-balance-card {
+  background: linear-gradient(135deg, #2b1a0f 0%, #4a2c14 100%);
+  border-radius: var(--rowad-radius);
+  padding: 24px 20px 20px;
+  color: #f7f1e8;
+  margin-bottom: 14px;
+  text-align: center;
+  direction: rtl;
+}
+
+.m-balance-card__label {
+  font-size: 13px;
+  color: rgba(247, 241, 232, 0.6);
+  margin-bottom: 10px;
+}
+
+.m-balance-card__amount {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--rowad-gold);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.m-balance-card__unit {
+  font-size: 16px;
+  color: rgba(247, 241, 232, 0.6);
+  margin-top: 4px;
+}
+
+.m-balance-card__badge {
+  margin-top: 14px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.m-balance-card__badge--ok {
+  background: rgba(22, 101, 52, 0.4);
+  color: #86efac;
+  border: 1px solid rgba(134, 239, 172, 0.3);
+}
+
+.m-balance-card__badge--wait {
+  background: rgba(146, 64, 14, 0.35);
+  color: #fcd34d;
+  border: 1px solid rgba(252, 211, 77, 0.25);
+}
+
+.m-balance-card__badge--suspended {
+  background: rgba(180, 35, 24, 0.4);
+  color: #fca5a5;
+  border: 1px solid rgba(252, 165, 165, 0.3);
+}
+
+/* ── Stats grid ─────────────────────────────────────────────────────────────── */
+
+.m-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.m-stat-card {
+  background: var(--rowad-surface);
+  border: 1px solid var(--rowad-border);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.m-stat-card__value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--rowad-brown-dark);
+}
+
+.m-stat-card__label {
+  font-size: 12px;
+  color: var(--rowad-muted);
+  margin-top: 4px;
+}
+
+/* ── Referral code ──────────────────────────────────────────────────────────── */
+
+.m-referral-card {
+  background: var(--rowad-surface);
+  border: 1px solid var(--rowad-border);
+  border-radius: 16px;
+  padding: 18px 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.m-referral-card__label {
+  font-size: 12px;
+  color: var(--rowad-muted);
+  margin-bottom: 10px;
+}
+
+.m-referral-card__code {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--rowad-brown-dark);
+  letter-spacing: 6px;
+  margin-bottom: 12px;
+  font-family: "Courier New", monospace;
+}
+
+.m-copy-btn {
+  padding: 8px 22px;
+  background: var(--rowad-gold);
+  color: white;
+  border: 0;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.m-copy-btn:hover {
+  background: var(--rowad-gold-dark);
+}
+
+.m-copy-btn--copied {
+  background: var(--rowad-success);
+}
+
+.m-referral-card__hint {
+  font-size: 11px;
+  color: var(--rowad-muted);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+/* ── Section header ─────────────────────────────────────────────────────────── */
+
+.m-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.m-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rowad-brown-dark);
+}
+
+/* ── List items ─────────────────────────────────────────────────────────────── */
+
+.m-list-item {
+  background: var(--rowad-surface);
+  border: 1px solid var(--rowad-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  direction: rtl;
+}
+
+.m-list-item__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.m-list-item__name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--rowad-text);
+}
+
+.m-list-item__sub {
+  font-size: 12px;
+  color: var(--rowad-muted);
+  margin-top: 3px;
+}
+
+.m-list-item__meta {
+  font-size: 11px;
+  color: var(--rowad-muted);
+  margin-top: 4px;
+}
+
+/* Amount badges */
+.m-amount-pos {
+  color: #166534;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.m-amount-neg {
+  color: #b42318;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+
+.m-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--rowad-gold);
+  color: white;
+  border: 0;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  margin-bottom: 12px;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.m-btn:hover:not(:disabled) {
+  background: var(--rowad-gold-dark);
+}
+
+.m-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.m-btn--outline {
+  background: transparent;
+  color: var(--rowad-gold-dark);
+  border: 1.5px solid var(--rowad-gold);
+}
+
+.m-btn--outline:hover:not(:disabled) {
+  background: rgba(201, 162, 77, 0.08);
+}
+
+.m-btn--sm {
+  padding: 10px 20px;
+  font-size: 13px;
+  width: auto;
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+.m-btn--danger {
+  background: var(--rowad-danger);
+}
+
+.m-btn--danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+/* Load more */
+.m-load-more {
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────────────── */
+
+.m-form-card {
+  background: var(--rowad-surface);
+  border: 1px solid var(--rowad-border);
+  border-radius: var(--rowad-radius);
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  direction: rtl;
+}
+
+.m-form-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rowad-brown-dark);
+  margin-bottom: 14px;
+}
+
+.m-field {
+  margin-bottom: 12px;
+}
+
+.m-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rowad-brown);
+  margin-bottom: 5px;
+}
+
+.m-field input,
+.m-field select,
+.m-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--rowad-bg);
+  border: 1.5px solid var(--rowad-border);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--rowad-text);
+  font-family: inherit;
+  outline: none;
+  direction: rtl;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.m-field input:focus,
+.m-field select:focus,
+.m-field textarea:focus {
+  border-color: var(--rowad-gold);
+  background: #fff;
+}
+
+.m-field textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+/* ── Alerts ─────────────────────────────────────────────────────────────────── */
+
+.m-alert {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  direction: rtl;
+  line-height: 1.6;
+}
+
+.m-alert--success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.m-alert--error {
+  background: #fee2e2;
+  color: #b42318;
+  border: 1px solid #fecaca;
+}
+
+.m-alert--warn {
+  background: #fef9ee;
+  color: var(--rowad-warning);
+  border: 1px solid #fde68a;
+}
+
+.m-alert--info {
+  background: var(--rowad-surface-soft);
+  color: var(--rowad-brown);
+  border: 1px solid var(--rowad-border);
+}
+
+/* ── Status badges ──────────────────────────────────────────────────────────── */
+
+.m-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.m-status--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.m-status--approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.m-status--rejected {
+  background: #fee2e2;
+  color: #b42318;
+}
+
+/* ── Loading / empty ────────────────────────────────────────────────────────── */
+
+.m-loading {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--rowad-muted);
+  font-size: 14px;
+}
+
+.m-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--rowad-muted);
+  font-size: 14px;
+}
+
+.m-divider {
+  height: 1px;
+  background: var(--rowad-border);
+  margin: 14px 0;
+}

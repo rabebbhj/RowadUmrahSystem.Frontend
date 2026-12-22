@@ -164,6 +164,7 @@ const sidebarItems: SidebarItem[] = [
     icon: LandmarkIcon
   },
   { label: "سجل العمليات", path: "/audit-logs", canShow: (user) => Boolean(user.permissions?.canViewAuditLogs), icon: ClockIcon },
+  { label: "المندوبون", path: "/mandoubin", activePaths: ["/mandoubin", "/mandoubin/create", "/mandoubin/withdrawals"], canShow: (user) => user.roles.some((role) => role.toLowerCase() === "admin"), icon: UsersRoundIcon },
   { label: "المستخدمون", path: "/users", canShow: (user) => user.roles.some((role) => role.toLowerCase() === "admin"), icon: UsersRoundIcon },
   { label: "الإعدادات", path: "/settings/general", activePaths: ["/settings/general"], canShow: (user) => user.roles.some((role) => role.toLowerCase() === "admin"), icon: SettingsIcon },
   { label: "الإشعارات", path: "/notifications", canShow: (user) => Boolean(user.permissions?.canViewNotifications), icon: BellIcon }
@@ -182,6 +183,10 @@ const pageTitles: { match: (path: string) => boolean; title: PageTitle }[] = [
   { match: (path) => path.startsWith("/trips/create"), title: { eyebrow: "Trips", title: "إضافة رحلة" } },
   { match: (path) => path.startsWith("/trips/deleted"), title: { eyebrow: "Trips", title: "أرشيف الرحلات" } },
   { match: (path) => path.startsWith("/trips"), title: { eyebrow: "Trips", title: "الرحلات" } },
+  { match: (path) => path === "/mandoubin/create", title: { eyebrow: "Mandoubin", title: "إضافة مندوب جديد" } },
+  { match: (path) => path === "/mandoubin/withdrawals", title: { eyebrow: "Mandoubin", title: "طلبات السحب" } },
+  { match: (path) => /^\/mandoubin\/\d+/.test(path), title: { eyebrow: "Mandoubin", title: "ملف المندوب" } },
+  { match: (path) => path.startsWith("/mandoubin"), title: { eyebrow: "Mandoubin", title: "إدارة المندوبين" } },
   { match: (path) => path.startsWith("/users/create"), title: { eyebrow: "Users", title: "إضافة موظف جديد" } },
   { match: (path) => path.startsWith("/users") && path.includes("/permissions"), title: { eyebrow: "Users", title: "صلاحيات المستخدم" } },
   { match: (path) => path.startsWith("/users"), title: { eyebrow: "Users", title: "إدارة المستخدمين" } },

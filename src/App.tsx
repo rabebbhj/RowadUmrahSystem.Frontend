@@ -47,6 +47,12 @@ import { SignedInSidebar } from "./components/Layout/SignedInSidebar";
 import { BookingSettingsPage } from "./components/Booking/BookingSettingsPage";
 import { RoomingPage } from "./components/Booking/RoomingPage";
 import { AdminPlaceholderPanel } from "./components/Layout/AdminPlaceholderPanel";
+import { MandoubPanel } from "./components/Mandoub/MandoubPanel";
+import { MandoubCreatePanel } from "./components/Mandoub/MandoubCreatePanel";
+import { MandoubDetailPanel } from "./components/Mandoub/MandoubDetailPanel";
+import { MandoubWithdrawalsPanel } from "./components/Mandoub/MandoubWithdrawalsPanel";
+import { MandoubStatsPanel } from "./components/Mandoub/MandoubStatsPanel";
+import { MandoubApp } from "./components/MandoubApp/MandoubApp";
 
 const publicPaths = new Set(["/", "/globalview", "/booking/login"]);
 const backendAdminOrigin = "http://localhost:5045";
@@ -77,7 +83,9 @@ const adminRoutePrefixes = [
   "/pricing-exceptions",
   "/services-addons",
   "/booking-settings",
-  "/rooming"
+  "/rooming",
+  "/mandoubin",
+  "/mandoub-app"
 ];
 
 function currentPath() {
@@ -116,6 +124,7 @@ function getDefaultAuthorizedPath(user: AuthUser) {
   if (can(user, "canViewAuditLogs")) return "/audit-logs";
   if (can(user, "canViewNotifications")) return "/notifications";
   if (hasRole(user, "Admin")) return "/users";
+  if (hasRole(user, "Mandoub")) return "/mandoub-app";
   return null;
 }
 
@@ -288,6 +297,8 @@ export default function App() {
   if (path.startsWith("/trips/deleted") && !can(user, "canRestoreTrips")) return forbiddenPanel;
   if (segments[0] === "trips" && !can(user, "canViewTrips")) return forbiddenPanel;
   if (segments[0] === "users" && !hasRole(user, "Admin")) return forbiddenPanel;
+  if (segments[0] === "mandoubin" && !hasRole(user, "Admin")) return forbiddenPanel;
+  if (segments[0] === "mandoub-app" && !hasRole(user, "Mandoub")) return forbiddenPanel;
   if (segments[0] === "settings" && !hasRole(user, "Admin")) return forbiddenPanel;
   if (path === "/accounting" && !can(user, "canViewAccounting")) return forbiddenPanel;
   if (segments[0] === "documents" && !can(user, "canViewDocuments")) return forbiddenPanel;
@@ -341,6 +352,18 @@ export default function App() {
   if (path === "/users/create") return <UsersCreatePanel {...commonProps} />;
   if (segments[0] === "users" && segments[2] === "permissions") {
     return <UsersPermissionsPanel {...commonProps} userId={segments[1] ?? ""} />;
+  }
+
+  if (path === "/mandoubin") return <MandoubPanel {...commonProps} />;
+  if (path === "/mandoubin/create") return <MandoubCreatePanel {...commonProps} />;
+  if (path === "/mandoubin/withdrawals") return <MandoubWithdrawalsPanel {...commonProps} />;
+  if (path === "/mandoubin/stats") return <MandoubStatsPanel {...commonProps} />;
+  if (segments[0] === "mandoubin" && segments[1]) {
+    return <MandoubDetailPanel {...commonProps} mandoubId={parseId(segments[1])} />;
+  }
+
+  if (segments[0] === "mandoub-app") {
+    return <MandoubApp user={user} onLogout={handleLogout} />;
   }
   if (path === "/settings") return <PackageSettingsPanel {...commonProps} />;
   if ((path === "/booking-settings" || path === "/rooming") && !hasRole(user, "Admin")) return forbiddenPanel;
