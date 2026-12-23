@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getCustomers, toggleCustomerStatus, type CustomerListItem } from "../../api/customers";
 import { formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { customerStatusClass, customerStatusText, type CustomerStatusFilter } from "./customerHelpers";
 
 type CustomersPanelProps = {
@@ -95,10 +95,7 @@ export function CustomersPanel({ user, activePath, onNavigate, onLogout }: Custo
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">المحاسبة</span>
@@ -229,7 +226,6 @@ export function CustomersPanel({ user, activePath, onNavigate, onLogout }: Custo
             </div>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

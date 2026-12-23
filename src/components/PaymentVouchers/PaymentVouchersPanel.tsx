@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { paymentMethodLabel } from "../../api/invoices";
 import { getPaymentVouchers, type PaymentVoucherListItem } from "../../api/paymentVouchers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type PaymentVouchersPanelProps = {
   user: AuthUser;
@@ -65,9 +65,7 @@ export function PaymentVouchersPanel({ user, activePath, onNavigate, onLogout }:
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">المحاسبة</span>
@@ -122,7 +120,6 @@ export function PaymentVouchersPanel({ user, activePath, onNavigate, onLogout }:
             </div>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

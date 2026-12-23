@@ -8,7 +8,7 @@ import {
   type TravelerListItem
 } from "../../api/travelers";
 import { displayTravelerPhone } from "../../utils/permissions";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelersPanelProps = {
   user: AuthUser;
@@ -173,10 +173,7 @@ export function TravelersPanel({ user, activePath, onNavigate, onLogout }: Trave
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -376,7 +373,6 @@ export function TravelersPanel({ user, activePath, onNavigate, onLogout }: Trave
             </div>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

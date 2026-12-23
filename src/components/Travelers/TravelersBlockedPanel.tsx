@@ -3,7 +3,7 @@ import type { AuthUser } from "../../api/auth";
 import { getTravelers, unblockTraveler, type TravelerListItem } from "../../api/travelers";
 import { formatDateTime } from "../../utils/dates";
 import { displayTravelerPhone } from "../../utils/permissions";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelersBlockedPanelProps = {
   user: AuthUser;
@@ -69,9 +69,7 @@ export function TravelersBlockedPanel({ user, activePath, onNavigate, onLogout }
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -170,7 +168,6 @@ export function TravelersBlockedPanel({ user, activePath, onNavigate, onLogout }
             </div>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

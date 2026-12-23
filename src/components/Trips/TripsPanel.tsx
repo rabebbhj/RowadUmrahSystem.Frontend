@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { archiveTrip, getTrips, type TripListItem } from "../../api/trips";
 import { formatDate } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TripsPanelProps = {
   user: AuthUser;
@@ -85,10 +85,7 @@ export function TripsPanel({ user, activePath, onNavigate, onLogout }: TripsPane
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -218,7 +215,6 @@ export function TripsPanel({ user, activePath, onNavigate, onLogout }: TripsPane
             </div>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

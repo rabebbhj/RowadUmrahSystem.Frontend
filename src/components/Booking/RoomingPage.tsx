@@ -4,7 +4,7 @@ import {
   cancelBooking, cityLabels, getDepartures, getRooming, lockRoom, lockTraveler, moveTraveler, placeBooking, rebalance, roomingExportUrl,
   type DepartureSummary, type RoomingList, type RoomingOccupant, type RoomingPool, type RoomingRoom
 } from "../../api/bookingAdmin";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type Props = { user: AuthUser; activePath: string; onNavigate: (path: string) => void; onLogout: () => void };
 
@@ -69,9 +69,7 @@ export function RoomingPage({ user, activePath, onNavigate, onLogout }: Props) {
 
   const mixedCount = list?.pools.reduce((sum, pool) => sum + pool.rooms.filter(room => room.mixed).length, 0) ?? 0;
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainDir="rtl">
         <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
           <div>
             <h1 className="page-title mb-1">توزيع الغرف</h1>
@@ -172,8 +170,7 @@ export function RoomingPage({ user, activePath, onNavigate, onLogout }: Props) {
             </div>
           </section> : null}
         </> : selected ? <div className="state-box">جارٍ التحميل…</div> : null}
-      </main>
-    </div>
+    </AdminLayout>
   );
 }
 

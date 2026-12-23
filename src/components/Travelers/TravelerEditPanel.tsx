@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getTraveler, updateTraveler, type TravelerDetail } from "../../api/travelers";
 import { canViewFullTravelerPhone, displayTravelerPhone } from "../../utils/permissions";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelerEditPanelProps = {
   user: AuthUser;
@@ -122,10 +122,7 @@ export function TravelerEditPanel({
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -339,7 +336,6 @@ export function TravelerEditPanel({
             </form>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

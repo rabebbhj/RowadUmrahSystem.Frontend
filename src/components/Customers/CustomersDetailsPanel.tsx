@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getCustomer, toggleCustomerStatus, type CustomerDetail } from "../../api/customers";
 import { formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { customerStatusClass, customerStatusText } from "./customerHelpers";
 
 type CustomersDetailsPanelProps = {
@@ -87,10 +87,7 @@ export function CustomersDetailsPanel({ user, activePath, customerId, onNavigate
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -242,7 +239,6 @@ export function CustomersDetailsPanel({ user, activePath, customerId, onNavigate
             </>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

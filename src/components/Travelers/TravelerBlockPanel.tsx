@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { blockTraveler, getTraveler, type TravelerDetail } from "../../api/travelers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelerBlockPanelProps = {
   user: AuthUser;
@@ -85,9 +85,7 @@ export function TravelerBlockPanel({
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex justify-content-between align-items-center mb-4">
             <div>
@@ -160,7 +158,6 @@ export function TravelerBlockPanel({
             </>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

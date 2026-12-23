@@ -3,7 +3,7 @@ import type { AuthUser } from "../../api/auth";
 import { getTravelers, type TravelerListItem } from "../../api/travelers";
 import { formatDate } from "../../utils/dates";
 import { displayTravelerPhone } from "../../utils/permissions";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type DocumentsPanelProps = {
   user: AuthUser;
@@ -75,10 +75,7 @@ export function DocumentsPanel({ user, activePath, onNavigate, onLogout }: Docum
   }, [onLogout]);
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-start mb-4">
             <div>
@@ -137,7 +134,6 @@ export function DocumentsPanel({ user, activePath, onNavigate, onLogout }: Docum
             )
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

@@ -10,7 +10,7 @@ import {
   type ExpenseListItem,
   type ExpenseLookups
 } from "../../api/expenses";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type ExpensesPanelProps = {
   user: AuthUser;
@@ -295,15 +295,7 @@ export function ExpensesPanel({ user, activePath, onNavigate, onLogout }: Expens
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar
-        user={user}
-        activePath={activePath}
-        onNavigate={onNavigate}
-        onLogout={onLogout}
-      />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">المحاسبة</span>
@@ -639,7 +631,6 @@ export function ExpensesPanel({ user, activePath, onNavigate, onLogout }: Expens
             </>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getCustomer, updateCustomer, type CustomerUpsertRequest } from "../../api/customers";
 import { getTravelers, type TravelerListItem } from "../../api/travelers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { createEmptyCustomerForm, mapCustomerToForm, type CustomerFormState } from "./customerHelpers";
 
 type CustomersEditPanelProps = {
@@ -95,10 +95,7 @@ export function CustomersEditPanel({ user, activePath, customerId, onNavigate, o
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -231,7 +228,6 @@ export function CustomersEditPanel({ user, activePath, customerId, onNavigate, o
             </div>
           </form>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

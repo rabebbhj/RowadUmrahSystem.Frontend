@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { AdminWelcomeBanner } from "../Layout/AdminWelcomeBanner";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { PackageSectionsTabs } from "../Settings/PackageSectionsTabs";
 
 type PricingRuleBuilderPageProps = {
@@ -77,10 +77,7 @@ export function PricingRuleBuilderPage({ user, activePath, onNavigate, onLogout 
   };
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel pricing-admin-page pricing-rule-page" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainClassName="pricing-admin-page pricing-rule-page" mainDir="rtl">
         {toast ? <div className="ng-toast">{toast}</div> : null}
 
         <AdminWelcomeBanner
@@ -187,7 +184,6 @@ export function PricingRuleBuilderPage({ user, activePath, onNavigate, onLogout 
             </footer>
           </div>
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

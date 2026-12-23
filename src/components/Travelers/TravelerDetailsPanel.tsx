@@ -3,7 +3,7 @@ import type { AuthUser } from "../../api/auth";
 import { getTraveler, markTravelerDocumentsReviewed, type TravelerDetail } from "../../api/travelers";
 import { formatDate } from "../../utils/dates";
 import { displayTravelerPhone } from "../../utils/permissions";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelerDetailsPanelProps = {
   user: AuthUser;
@@ -302,10 +302,7 @@ export function TravelerDetailsPanel({
     : [];
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           {error && <div className="alert alert-danger">{error}</div>}
           {documentError && <div className="alert alert-danger">{documentError}</div>}
@@ -694,7 +691,6 @@ export function TravelerDetailsPanel({
             </>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

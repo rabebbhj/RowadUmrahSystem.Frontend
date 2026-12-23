@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { AdminWelcomeBanner } from "../Layout/AdminWelcomeBanner";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { PackageSectionsTabs } from "../Settings/PackageSectionsTabs";
 
 type PricingExceptionsPageProps = {
@@ -82,10 +82,7 @@ export function PricingExceptionsPage({ user, activePath, onNavigate, onLogout }
   };
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel pricing-admin-page exceptions-page" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainClassName="pricing-admin-page exceptions-page" mainDir="rtl">
         <AdminWelcomeBanner
           eyebrow="محاكي الأسعار"
           title="الاستثناءات ومحاكي التسعير"
@@ -174,7 +171,6 @@ export function PricingExceptionsPage({ user, activePath, onNavigate, onLogout }
             </div>
           </div>
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

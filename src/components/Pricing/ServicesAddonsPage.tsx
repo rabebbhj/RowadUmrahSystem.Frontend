@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { AdminWelcomeBanner } from "../Layout/AdminWelcomeBanner";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { PackageSectionsTabs } from "../Settings/PackageSectionsTabs";
 
 type ServicesAddonsPageProps = {
@@ -59,10 +59,7 @@ export function ServicesAddonsPage({ user, activePath, onNavigate, onLogout }: S
   };
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel pricing-admin-page services-addons-page" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainClassName="pricing-admin-page services-addons-page" mainDir="rtl">
         <AdminWelcomeBanner
           eyebrow="الخدمات"
           title="الخدمات والإضافات"
@@ -151,7 +148,6 @@ export function ServicesAddonsPage({ user, activePath, onNavigate, onLogout }: S
             </section>
           </div>
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

@@ -1,5 +1,5 @@
 import type { AuthUser } from "../../api/auth";
-import { SignedInSidebar } from "./SignedInSidebar";
+import { AdminLayout } from "./AdminLayout";
 
 type AdminPlaceholderPanelProps = {
   user: AuthUser;
@@ -25,10 +25,7 @@ export function AdminPlaceholderPanel({
   onLogout
 }: AdminPlaceholderPanelProps) {
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">{eyebrow}</span>
@@ -42,7 +39,6 @@ export function AdminPlaceholderPanel({
             </button>
           ) : null}
         </header>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getUsers, getUserPermissions, updateUserPermissions, type UserPermissions } from "../../api/users";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type UsersPermissionsPanelProps = {
   user: AuthUser;
@@ -393,10 +393,7 @@ export function UsersPermissionsPanel({
   }
 
   return (
-    <div className="app-shell permissions-page-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         {busyMessage && (
           <div className="rowad-loading-overlay" role="status" aria-live="polite">
             <span className="rowad-loading-spinner" />
@@ -561,7 +558,6 @@ export function UsersPermissionsPanel({
             </form>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

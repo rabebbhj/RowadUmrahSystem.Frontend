@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { createUser, getUserPermissions, updateUserPermissions, type UserPermissions } from "../../api/users";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type UsersCreatePanelProps = {
   user: AuthUser;
@@ -381,10 +381,7 @@ export function UsersCreatePanel({ user, activePath, onNavigate, onLogout }: Use
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card permissions-manager" dir="rtl">
           <div className="permissions-header">
             <div>
@@ -591,7 +588,6 @@ export function UsersCreatePanel({ user, activePath, onNavigate, onLogout }: Use
             </div>
           </form>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getAccount, getAccounts, type AccountDetail, type AccountListItem, type AccountUpsertRequest, AccountType, updateAccount } from "../../api/accounts";
 import { formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type AccountsEditPanelProps = {
   user: AuthUser;
@@ -140,10 +140,7 @@ export function AccountsEditPanel({ user, activePath, accountId, onNavigate, onL
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -244,7 +241,6 @@ export function AccountsEditPanel({ user, activePath, accountId, onNavigate, onL
             </form>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

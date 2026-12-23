@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { AuthUser } from "../../api/auth";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelerWorkflowShellProps = {
   user: AuthUser;
@@ -12,10 +12,8 @@ type TravelerWorkflowShellProps = {
 
 export function TravelerWorkflowShell({ user, activePath, onNavigate, onLogout, children }: TravelerWorkflowShellProps) {
   return (
-    <div className="app-shell travelers-workflow-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel travelers-workflow-main">{children}</main>
-    </div>
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainClassName="travelers-workflow-main">
+      {children}
+    </AdminLayout>
   );
 }
-

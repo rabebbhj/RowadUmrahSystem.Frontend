@@ -178,3 +178,17 @@ export async function rejectWithdrawal(id: number, adminNote: string): Promise<{
   });
   return ok(res);
 }
+
+export async function sendMandoubCredentials(id: number, data: {
+  email: string;
+  referralCode: string;
+  tempPassword: string;
+}): Promise<{ message: string }> {
+  const res = await fetch(`/api/admin/mandoubin/${id}/send-credentials`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  return ok(res);
+}

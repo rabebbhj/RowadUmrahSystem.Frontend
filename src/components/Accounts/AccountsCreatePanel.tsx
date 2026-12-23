@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { createAccount, getAccounts, type AccountListItem, type AccountUpsertRequest, AccountType } from "../../api/accounts";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type AccountsCreatePanelProps = {
   user: AuthUser;
@@ -130,9 +130,7 @@ export function AccountsCreatePanel({ user, activePath, onNavigate, onLogout }: 
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -226,7 +224,6 @@ export function AccountsCreatePanel({ user, activePath, onNavigate, onLogout }: 
             </div>
           </form>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

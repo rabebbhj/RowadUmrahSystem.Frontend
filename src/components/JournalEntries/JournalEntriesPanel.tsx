@@ -5,7 +5,7 @@ import {
   toggleJournalEntryPosted,
   type JournalEntryListItem
 } from "../../api/journalEntries";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type JournalEntriesPanelProps = {
   user: AuthUser;
@@ -94,9 +94,7 @@ export function JournalEntriesPanel({ user, activePath, onNavigate, onLogout }: 
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">المحاسبة</span>
@@ -159,7 +157,6 @@ export function JournalEntriesPanel({ user, activePath, onNavigate, onLogout }: 
             </div>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

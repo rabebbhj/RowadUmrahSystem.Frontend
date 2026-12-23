@@ -8,7 +8,7 @@ import {
   AccountType
 } from "../../api/accounts";
 import { formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type AccountsPanelProps = {
   user: AuthUser;
@@ -156,10 +156,7 @@ export function AccountsPanel({ user, activePath, onNavigate, onLogout }: Accoun
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -297,7 +294,6 @@ export function AccountsPanel({ user, activePath, onNavigate, onLogout }: Accoun
             )
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

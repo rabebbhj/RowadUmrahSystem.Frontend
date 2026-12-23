@@ -5,7 +5,7 @@ import { getExpenses, type ExpenseListItem } from "../../api/expenses";
 import { getInvoices, type InvoiceListItem } from "../../api/invoices";
 import { getPaymentVouchers, type PaymentVoucherListItem } from "../../api/paymentVouchers";
 import { getReceiptVouchers, type ReceiptVoucherListItem } from "../../api/receiptVouchers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type AccountingPanelProps = {
   user: AuthUser;
@@ -111,23 +111,17 @@ export function AccountingPanel({ user, activePath, onNavigate, onLogout }: Acco
 
   if (!canManageAccounting) {
     return (
-      <div className="app-shell">
-        <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-        <main className="main-panel">
+      <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
           <div className="page-card">
             <h1 className="page-title mb-2">المحاسبة</h1>
             <div className="alert alert-danger mb-0">ليس لديك صلاحية الدخول إلى المحاسبة.</div>
           </div>
-        </main>
-      </div>
+        </AdminLayout>
     );
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="accounting-dashboard">
           <div className="accounting-hero mb-4">
             <div className="accounting-hero-content">
@@ -364,7 +358,6 @@ export function AccountingPanel({ user, activePath, onNavigate, onLogout }: Acco
             </button>
           </div>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

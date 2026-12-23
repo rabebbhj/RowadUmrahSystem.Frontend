@@ -3,7 +3,7 @@ import type { AuthUser } from "../../api/auth";
 import { createTrip } from "../../api/trips";
 import { getTraveler, type TravelerDetail } from "../../api/travelers";
 import { todayInputValue, formatDate } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TripsCreatePanelProps = {
   user: AuthUser;
@@ -95,10 +95,7 @@ export function TripsCreatePanel({ user, activePath, travelerId, onNavigate, onL
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -197,7 +194,6 @@ export function TripsCreatePanel({ user, activePath, travelerId, onNavigate, onL
             </div>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

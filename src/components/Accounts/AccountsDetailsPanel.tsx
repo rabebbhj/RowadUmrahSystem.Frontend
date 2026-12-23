@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getAccount, type AccountDetail, AccountType } from "../../api/accounts";
 import { formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type AccountsDetailsPanelProps = {
   user: AuthUser;
@@ -76,10 +76,7 @@ export function AccountsDetailsPanel({ user, activePath, accountId, onNavigate, 
   }, [accountId, onLogout]);
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -262,7 +259,6 @@ export function AccountsDetailsPanel({ user, activePath, accountId, onNavigate, 
             </>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

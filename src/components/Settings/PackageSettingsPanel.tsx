@@ -17,7 +17,7 @@ import {
   type TravelPackage
 } from "../../api/travelPackages";
 import { AdminWelcomeBanner } from "../Layout/AdminWelcomeBanner";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { PackageSectionsTabs } from "./PackageSectionsTabs";
 
 type PackageSettingsPanelProps = {
@@ -597,10 +597,7 @@ export function PackageSettingsPanel({ user, activePath, onNavigate, onLogout }:
   };
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel package-admin" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainClassName="package-admin" mainDir="rtl">
         <AdminWelcomeBanner
           eyebrow="إدارة الأسعار"
           title="إدارة الباقات والأسعار"
@@ -825,8 +822,7 @@ export function PackageSettingsPanel({ user, activePath, onNavigate, onLogout }:
             </aside>
           </div>
         ) : null}
-      </main>
-    </div>
+    </AdminLayout>
   );
 }
 

@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { createTraveler, readPassportOcr } from "../../api/travelers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelersCreatePanelProps = {
   user: AuthUser;
@@ -194,10 +194,7 @@ export function TravelersCreatePanel({ user, activePath, onNavigate, onLogout }:
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         {notice && (
           <div className="rowad-popup-backdrop" role="presentation">
             <div className={`rowad-status-popup ${notice.type}`} role="alert" aria-live="assertive">
@@ -443,7 +440,6 @@ export function TravelersCreatePanel({ user, activePath, onNavigate, onLogout }:
             </div>
           </form>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

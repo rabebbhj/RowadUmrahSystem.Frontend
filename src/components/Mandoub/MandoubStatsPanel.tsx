@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getMandoubStats, type MandoubStats } from "../../api/mandoub";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type Props = {
   user: AuthUser;
@@ -58,9 +58,7 @@ export function MandoubStatsPanel({ user, activePath, onNavigate, onLogout }: Pr
   }, []);
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel" style={{ direction: "rtl" }}>
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainStyle={{ direction: "rtl" }}>
         <div className="panel-header">
           <div>
             <div className="panel-eyebrow">المندوبون</div>
@@ -243,7 +241,6 @@ export function MandoubStatsPanel({ user, activePath, onNavigate, onLogout }: Pr
             )}
           </>
         )}
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { AuthUser } from "../../api/auth";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 import { PackageSectionsTabs } from "../Settings/PackageSectionsTabs";
 
 type Nationality = {
@@ -536,10 +536,7 @@ export function NationalityGroupsPage({ user, activePath, onNavigate, onLogout }
   };
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel nationality-groups-page" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainClassName="nationality-groups-page" mainDir="rtl">
         {toast ? <div className="ng-toast">{toast}</div> : null}
 
         <section className="ng-hero">
@@ -618,7 +615,6 @@ export function NationalityGroupsPage({ user, activePath, onNavigate, onLogout }
         </section>
 
         <ImportNationalitiesDialog open={importOpen} onClose={() => setImportOpen(false)} onImport={importRows} />
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

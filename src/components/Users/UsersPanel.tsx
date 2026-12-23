@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getUserPermissions, getUsers, type UserListItem, type UserPermissions } from "../../api/users";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type UsersPanelProps = {
   user: AuthUser;
@@ -412,10 +412,7 @@ export function UsersPanel({ user, activePath, onNavigate, onLogout }: UsersPane
   }, [searchTerm, users]);
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">Users</span>
@@ -622,7 +619,6 @@ export function UsersPanel({ user, activePath, onNavigate, onLogout }: UsersPane
             </div>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

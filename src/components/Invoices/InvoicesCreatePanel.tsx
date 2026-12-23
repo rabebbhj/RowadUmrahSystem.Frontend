@@ -9,7 +9,7 @@ import {
   PaymentMethod
 } from "../../api/invoices";
 import { addDaysToDateInputValue, toDateInputValue } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type InvoicesCreatePanelProps = {
   user: AuthUser;
@@ -229,10 +229,7 @@ export function InvoicesCreatePanel({ user, activePath, onNavigate, onLogout }: 
   const totalsLine = useMemo(() => calculateLineTotals(form.items), [form.items]);
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
             <div>
@@ -620,7 +617,6 @@ export function InvoicesCreatePanel({ user, activePath, onNavigate, onLogout }: 
             </div>
           </form>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

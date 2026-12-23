@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { listWithdrawals, approveWithdrawal, rejectWithdrawal, type WithdrawalItem } from "../../api/mandoub";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type Props = {
   user: AuthUser;
@@ -85,9 +85,7 @@ export function MandoubWithdrawalsPanel({ user, activePath, onNavigate, onLogout
   const totalPages = Math.ceil(total / pageSize);
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <div style={{ display: "flex", gap: 8 }}>
             <button type="button" className="btn-secondary btn-sm" onClick={() => onNavigate("/mandoubin")}>
@@ -206,7 +204,6 @@ export function MandoubWithdrawalsPanel({ user, activePath, onNavigate, onLogout
             )}
           </>
         )}
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

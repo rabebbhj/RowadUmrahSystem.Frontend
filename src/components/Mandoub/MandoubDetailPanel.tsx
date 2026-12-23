@@ -9,7 +9,7 @@ import {
   rejectWithdrawal,
   type MandoubDetail
 } from "../../api/mandoub";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type Props = {
   user: AuthUser;
@@ -140,25 +140,17 @@ export function MandoubDetailPanel({ user, activePath, onNavigate, onLogout, man
   }
 
   if (loading) return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel"><div className="state-box">جاري التحميل...</div></main>
-    </div>
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}><div className="state-box">جاري التحميل...</div></AdminLayout>
   );
 
   if (error || !detail) return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel"><div className="state-box error">{error ?? "لم يُعثر على المندوب."}</div></main>
-    </div>
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}><div className="state-box error">{error ?? "لم يُعثر على المندوب."}</div></AdminLayout>
   );
 
   const isActive = detail.status === "Active";
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
 
         {/* Back button */}
         <button type="button" className="btn-secondary btn-sm" style={{ marginBottom: 16 }} onClick={() => onNavigate("/mandoubin")}>
@@ -380,7 +372,6 @@ export function MandoubDetailPanel({ user, activePath, onNavigate, onLogout, man
             </table>
           )
         )}
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

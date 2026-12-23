@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { paymentMethodLabel } from "../../api/invoices";
 import { getReceiptVouchers, type ReceiptVoucherListItem } from "../../api/receiptVouchers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type ReceiptVouchersPanelProps = {
   user: AuthUser;
@@ -65,9 +65,7 @@ export function ReceiptVouchersPanel({ user, activePath, onNavigate, onLogout }:
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">المحاسبة</span>
@@ -123,7 +121,6 @@ export function ReceiptVouchersPanel({ user, activePath, onNavigate, onLogout }:
             </div>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

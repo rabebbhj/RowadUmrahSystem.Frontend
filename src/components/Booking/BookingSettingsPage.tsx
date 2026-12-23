@@ -5,7 +5,7 @@ import {
   cityLabels, getBookingConfig, roomTypeLabels, saveBookingConfig, uploadHotelPhoto,
   type BookingConfig, type HotelConfig, type PackBookingConfig, type RoomTypeConfig
 } from "../../api/bookingAdmin";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type Props = { user: AuthUser; activePath: string; onNavigate: (path: string) => void; onLogout: () => void };
 
@@ -32,8 +32,7 @@ export function BookingSettingsPage({ user, activePath, onNavigate, onLogout }: 
   }, [onLogout]);
 
   if (!config) {
-    return <div className="app-shell"><SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel" dir="rtl">{error ? <div className="alert alert-danger">{error}</div> : <div className="state-box">جارٍ التحميل…</div>}</main></div>;
+    return <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainDir="rtl">{error ? <div className="alert alert-danger">{error}</div> : <div className="state-box">جارٍ التحميل…</div>}</AdminLayout>;
   }
 
   const set = (patch: Partial<BookingConfig>) => setConfig({ ...config, ...patch });
@@ -92,9 +91,7 @@ export function BookingSettingsPage({ user, activePath, onNavigate, onLogout }: 
   const basePrice = (id: string) => packages.find(item => item.id === id)?.basePrice;
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel" dir="rtl">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} mainDir="rtl">
         <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
           <div>
             <h1 className="page-title mb-1">إعدادات الحجز في التطبيق</h1>
@@ -269,8 +266,7 @@ export function BookingSettingsPage({ user, activePath, onNavigate, onLogout }: 
         <div className="d-flex justify-content-end mb-5">
           <button type="button" className="btn btn-gold" disabled={saving} onClick={save}>{saving ? "جارٍ الحفظ…" : "حفظ الإعدادات"}</button>
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }
 

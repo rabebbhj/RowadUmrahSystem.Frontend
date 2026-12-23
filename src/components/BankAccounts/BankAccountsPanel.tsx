@@ -11,7 +11,7 @@ import {
   updateBankAccount
 } from "../../api/bankAccounts";
 import { formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type BankAccountsPanelProps = {
   user: AuthUser;
@@ -291,9 +291,7 @@ export function BankAccountsPanel({ user, activePath, onNavigate, onLogout }: Ba
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <header className="hero">
           <div>
             <span className="eyebrow">المحاسبة</span>
@@ -597,7 +595,6 @@ export function BankAccountsPanel({ user, activePath, onNavigate, onLogout }: Ba
             </>
           )}
         </section>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

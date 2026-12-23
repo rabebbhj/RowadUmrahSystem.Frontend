@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { AuthUser } from "../../api/auth";
 import { deleteTraveler, getTraveler, type TravelerDetail } from "../../api/travelers";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type TravelerDeletePanelProps = {
   user: AuthUser;
@@ -84,9 +84,7 @@ export function TravelerDeletePanel({
   }
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         <div className="page-card">
           <div className="d-flex justify-content-between align-items-center mb-4">
             <div>
@@ -155,7 +153,6 @@ export function TravelerDeletePanel({
             </>
           )}
         </div>
-      </main>
-    </div>
+    </AdminLayout>
   );
 }

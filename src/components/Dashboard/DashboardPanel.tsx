@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../api/auth";
 import { getDashboard, type DashboardData } from "../../api/dashboard";
 import { formatDate, formatDateTime } from "../../utils/dates";
-import { SignedInSidebar } from "../Layout/SignedInSidebar";
+import { AdminLayout } from "../Layout/AdminLayout";
 
 type DashboardPanelProps = {
   user: AuthUser;
@@ -84,10 +84,7 @@ export function DashboardPanel({ user, activePath, onNavigate, onLogout }: Dashb
   const permissions = dashboard?.permissions;
 
   return (
-    <div className="app-shell">
-      <SignedInSidebar user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout} />
-
-      <main className="main-panel">
+    <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
         {error && <div className="state-box error">{error}</div>}
         {loading && <div className="state-box">جاري تحميل لوحة التحكم...</div>}
 
@@ -429,7 +426,6 @@ export function DashboardPanel({ user, activePath, onNavigate, onLogout }: Dashb
             )}
           </div>
         )}
-      </main>
-    </div>
+    </AdminLayout>
   );
 }
