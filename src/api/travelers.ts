@@ -1,4 +1,4 @@
-﻿export interface TravelerListItem {
+export interface TravelerListItem {
   id: number;
   passportNumber: string;
   fullName: string;
@@ -120,6 +120,8 @@ export interface PassportOcrResult {
   passportExpiryDate: string | null;
   mode: "ready" | "demo";
   message: string;
+  /** Fields the traveler must check: read without proof, or not found. */
+  uncertainFields?: string[];
 }
 
 export interface CivilIdOcrResult extends PassportOcrResult {

@@ -31,20 +31,13 @@ function toDateInputValue(value: string | null | undefined) {
   return value ? value.slice(0, 10) : "";
 }
 
-function chooseRicherName(currentName: string, nextName: string | null | undefined) {
-  const current = currentName.trim().replace(/\s+/g, " ");
-  const next = (nextName ?? "").trim().replace(/\s+/g, " ");
-
-  if (!next) return currentName;
-  if (!current) return next;
-
-  const currentParts = current.split(" ").filter(Boolean).length;
-  const nextParts = next.split(" ").filter(Boolean).length;
-
-  if (nextParts > currentParts) return next;
-  if (nextParts === currentParts && next.length > current.length) return next;
-
-  return currentName;
+/**
+ * Value read on a new document, or the one already in the form. When the passport number shows that it
+ * is another person, nothing of the previous traveler is kept.
+ */
+function createPicker(currentPassport: string, nextPassport: string | null | undefined) {
+  const samePerson = !currentPassport.trim() || !nextPassport || currentPassport.trim() === nextPassport;
+  return (next: string | null | undefined, current: string) => next || (samePerson ? current : "");
 }
 
 const BOOKING_WIZARD_SERVICES: BookingService[] = [
@@ -253,15 +246,18 @@ export function BookingWizard({
 
     try {
       const result = await readPassportOcr(file);
-      setForm((current) => ({
-        ...current,
-        passportNumber: result.passportNumber || current.passportNumber,
-        fullName: chooseRicherName(current.fullName, result.fullName),
-        nationality: result.nationality || current.nationality,
-        gender: result.gender || current.gender,
-        dateOfBirth: toDateInputValue(result.dateOfBirth) || current.dateOfBirth,
-        passportExpiryDate: toDateInputValue(result.passportExpiryDate) || current.passportExpiryDate
-      }));
+      setForm((current) => {
+        const pick = createPicker(current.passportNumber, result.passportNumber);
+        return {
+          ...current,
+          passportNumber: pick(result.passportNumber, current.passportNumber),
+          fullName: pick(result.fullName, current.fullName),
+          nationality: pick(result.nationality, current.nationality),
+          gender: pick(result.gender, current.gender),
+          dateOfBirth: pick(toDateInputValue(result.dateOfBirth), current.dateOfBirth),
+          passportExpiryDate: pick(toDateInputValue(result.passportExpiryDate), current.passportExpiryDate)
+        };
+      });
       setOcrState(result.mode === "demo" ? "demo" : "ready");
     } catch {
       setOcrState("error");
@@ -279,12 +275,12 @@ export function BookingWizard({
       setForm((current) => ({
         ...current,
         residenceNumber: result.civilId || current.residenceNumber,
-        passportNumber: result.passportNumber || current.passportNumber,
-        fullName: chooseRicherName(current.fullName, result.fullName),
-        nationality: result.nationality || current.nationality,
-        gender: result.gender || current.gender,
-        dateOfBirth: toDateInputValue(result.dateOfBirth) || current.dateOfBirth,
-        passportExpiryDate: toDateInputValue(result.passportExpiryDate) || current.passportExpiryDate
+        // The passport is the reference: the card only fills the empty fields.
+        passportNumber: current.passportNumber || result.passportNumber,
+        fullName: current.fullName || result.fullName,
+        nationality: current.nationality || result.nationality,
+        gender: current.gender || result.gender,
+        dateOfBirth: current.dateOfBirth || toDateInputValue(result.dateOfBirth)
       }));
       setIdOcrState(result.mode === "demo" ? "demo" : "ready");
     } catch {
@@ -597,11 +593,11 @@ export function BookingWizard({
                         </div>
                         <div>
                           <span>الجنسية</span>
-                          <strong>{form.nationality || "كويتي"}</strong>
+                          <strong>{form.nationality || "—"}</strong>
                         </div>
                         <div>
                           <span>تاريخ الميلاد</span>
-                          <strong>{form.dateOfBirth || "1990-05-12"}</strong>
+                          <strong>{form.dateOfBirth || "—"}</strong>
                         </div>
                       </div>
                     </div>

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   forgotPassword,
   getCurrentUser,
@@ -176,20 +176,13 @@ const emptyReservationForm = {
   civilId: ""
 };
 
-function chooseRicherName(currentName: string, nextName: string | null | undefined) {
-  const current = currentName.trim().replace(/\s+/g, " ");
-  const next = (nextName ?? "").trim().replace(/\s+/g, " ");
-
-  if (!next) return currentName;
-  if (!current) return next;
-
-  const currentParts = current.split(" ").filter(Boolean).length;
-  const nextParts = next.split(" ").filter(Boolean).length;
-
-  if (nextParts > currentParts) return next;
-  if (nextParts === currentParts && next.length > current.length) return next;
-
-  return currentName;
+/**
+ * Value read on a new document, or the one already in the form. When the passport number shows that it
+ * is another person, nothing of the previous traveler is kept.
+ */
+function createPicker(currentPassport: string, nextPassport: string | null | undefined) {
+  const samePerson = !currentPassport.trim() || !nextPassport || currentPassport.trim() === nextPassport;
+  return (next: string | null | undefined, current: string) => next || (samePerson ? current : "");
 }
 
 const nationalityOptions = [
@@ -413,7 +406,18 @@ function normalizeNationality(value: string | null | undefined) {
     algerian: "جزائري",
     algeria: "جزائري",
     palestinian: "فلسطيني",
-    palestine: "فلسطيني"
+    palestine: "فلسطيني",
+    // The API answers in the feminine, to agree with «الجنسية».
+    "مالية": "مالي",
+    "سودانية": "سوداني",
+    "باكستانية": "باكستاني",
+    "مغربية": "مغربي",
+    "أردنية": "أردني",
+    "بنغلاديشية": "بنغلاديشي",
+    "إندونيسية": "اندونيسي",
+    "تونسية": "تونسي",
+    "جزائرية": "جزائري",
+    "فلسطينية": "فلسطيني"
   };
 
   return aliases[normalized] ?? nationalityOptions.find((option) => option === value?.trim()) ?? "";
@@ -1423,6 +1427,16 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
     updateDocumentFile(kind, fileList?.[0]);
   };
 
+  // Fields the reader was not sure about: the traveler must check them (تحقّق).
+  const doubtMessage = (fields: string[] | undefined) => {
+    const labels: Record<string, string> = {
+      passportNumber: "رقم الجواز", fullName: "الاسم", arabicName: "الاسم بالعربية", nationality: "الجنسية", gender: "الجنس",
+      dateOfBirth: "تاريخ الميلاد", passportExpiryDate: "تاريخ انتهاء الجواز", civilId: "الرقم المدني", residenceExpiryDate: "تاريخ انتهاء البطاقة"
+    };
+    const names = Array.from(new Set((fields ?? []).map((field) => labels[field]).filter(Boolean)));
+    return names.length ? `تحقّق من: ${names.join("، ")}.` : "";
+  };
+
   const extractAllDocuments = async () => {
     if (!passportFile && !idFile) {
       setOcrStatus("الرجاء إضافة جواز السفر أو بطاقة الهوية أولاً.");
@@ -1431,20 +1445,27 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
 
     setOcrStatus("جارٍ استخراج البيانات الذكية...");
     const messages: string[] = [];
+    let passportRead = false;
 
     if (passportFile) {
       try {
         const result = await readPassportOcr(passportFile);
-        setReservationForm((current) => ({
-          ...current,
-          passportNumber: result.passportNumber || current.passportNumber,
-          fullName: chooseRicherName(current.fullName, result.fullName),
-          nationality: normalizeNationality(result.nationality) || current.nationality,
-          gender: result.gender || current.gender,
-          dateOfBirth: toDateInputValue(result.dateOfBirth) || current.dateOfBirth,
-          passportExpiryDate: toDateInputValue(result.passportExpiryDate) || current.passportExpiryDate
-        }));
-        messages.push(result.mode === "demo" ? result.message : "تم استخراج بيانات جواز السفر.");
+        passportRead = result.mode === "ready";
+        setReservationForm((current) => {
+          const pick = createPicker(current.passportNumber, result.passportNumber);
+          return {
+            ...current,
+            passportNumber: pick(result.passportNumber, current.passportNumber),
+            fullName: pick(result.fullName, current.fullName),
+            nationality: pick(normalizeNationality(result.nationality), current.nationality),
+            gender: pick(result.gender, current.gender),
+            dateOfBirth: pick(toDateInputValue(result.dateOfBirth), current.dateOfBirth),
+            passportExpiryDate: pick(toDateInputValue(result.passportExpiryDate), current.passportExpiryDate)
+          };
+        });
+        messages.push(result.message || "تم استخراج بيانات جواز السفر.");
+        const doubt = doubtMessage(result.uncertainFields);
+        if (doubt) messages.push(doubt);
       } catch (error) {
         messages.push(error instanceof Error ? error.message : "تعذر استخراج بيانات جواز السفر.");
       }
@@ -1453,17 +1474,21 @@ export default function LandingPage({ initialAuthView = null }: LandingPageProps
     if (idFile) {
       try {
         const result = await readCivilIdOcr(idFile);
+        // The passport is the reference: the card only fills what the passport did not give.
+        const prefer = (fromCard: string | null | undefined, current: string) =>
+          (passportRead ? current || fromCard : fromCard || current) || "";
         setReservationForm((current) => ({
           ...current,
           civilId: result.civilId || current.civilId,
-          passportNumber: result.passportNumber || current.passportNumber,
-          fullName: chooseRicherName(current.fullName, result.fullName),
-          nationality: normalizeNationality(result.nationality) || current.nationality,
-          gender: result.gender || current.gender,
-          dateOfBirth: toDateInputValue(result.dateOfBirth) || current.dateOfBirth,
-          passportExpiryDate: toDateInputValue(result.passportExpiryDate) || current.passportExpiryDate
+          passportNumber: prefer(result.passportNumber, current.passportNumber),
+          fullName: prefer(result.fullName, current.fullName),
+          nationality: prefer(normalizeNationality(result.nationality), current.nationality),
+          gender: prefer(result.gender, current.gender),
+          dateOfBirth: prefer(toDateInputValue(result.dateOfBirth), current.dateOfBirth)
         }));
-        messages.push(result.mode === "demo" ? result.message : "تم استخراج بيانات بطاقة الهوية.");
+        messages.push(result.message || "تم استخراج بيانات بطاقة الهوية.");
+        const doubt = doubtMessage(result.uncertainFields);
+        if (doubt) messages.push(doubt);
       } catch (error) {
         messages.push(error instanceof Error ? error.message : "تعذر استخراج بيانات بطاقة الهوية.");
       }
