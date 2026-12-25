@@ -149,7 +149,7 @@ export function MandoubCreatePanel({ user, activePath, onNavigate, onLogout }: P
 
   return (
     <AdminLayout user={user} activePath={activePath} onNavigate={onNavigate} onLogout={onLogout}>
-        <div style={{ maxWidth: 680 }}>
+        <div style={{ width: "100%" }}>
           <div style={{ borderRadius: 22, background: "rgba(255,255,255,.97)", border: "1px solid var(--rowad-border)", boxShadow: "0 8px 32px rgba(76,51,25,.07)", padding: "28px 32px" }}>
 
             {/* Card header */}
